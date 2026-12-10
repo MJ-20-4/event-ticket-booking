@@ -70,6 +70,7 @@ export default function Login({ onAuthenticated }) {
               name="email"
               autoComplete="email"
               required
+              maxLength={100}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
@@ -83,6 +84,7 @@ export default function Login({ onAuthenticated }) {
               name="password"
               autoComplete="current-password"
               required
+              maxLength={64}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"

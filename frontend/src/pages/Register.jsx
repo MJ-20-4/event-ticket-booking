@@ -87,6 +87,7 @@ export default function Register({ onAuthenticated }) {
               name="email"
               autoComplete="email"
               required
+              maxLength={100}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
@@ -101,6 +102,7 @@ export default function Register({ onAuthenticated }) {
               autoComplete="new-password"
               required
               minLength={8}
+              maxLength={64}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"

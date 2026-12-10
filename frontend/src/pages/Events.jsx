@@ -227,6 +227,7 @@ export default function Events() {
             <input
               type="search"
               name="name"
+              maxLength={200}
               value={filters.name}
               onChange={updateFilter}
               placeholder="Search event names"
@@ -238,6 +239,7 @@ export default function Events() {
             <input
               type="text"
               name="category"
+              maxLength={100}
               value={filters.category}
               onChange={updateFilter}
               placeholder="e.g. Music"
@@ -251,6 +253,7 @@ export default function Events() {
                 type="number"
                 name="min_price"
                 min="0"
+                max="99999999.99"
                 step="0.01"
                 value={filters.min_price}
                 onChange={updateFilter}
@@ -264,6 +267,7 @@ export default function Events() {
                 type="number"
                 name="max_price"
                 min={filters.min_price || '0'}
+                max="99999999.99"
                 step="0.01"
                 value={filters.max_price}
                 onChange={updateFilter}

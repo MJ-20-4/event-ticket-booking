@@ -71,6 +71,7 @@ export default function ResetPassword() {
               autoComplete="new-password"
               required
               minLength={8}
+              maxLength={64}
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
               className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"

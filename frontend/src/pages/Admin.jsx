@@ -63,6 +63,7 @@ function EventFields({ form, onChange, idPrefix }) {
         <input
           id={`${idPrefix}-code`}
           name="code"
+          type="text"
           required
           maxLength={64}
           value={form.code}
@@ -75,6 +76,7 @@ function EventFields({ form, onChange, idPrefix }) {
         <input
           id={`${idPrefix}-name`}
           name="name"
+          type="text"
           required
           maxLength={200}
           value={form.name}
@@ -87,6 +89,7 @@ function EventFields({ form, onChange, idPrefix }) {
         <input
           id={`${idPrefix}-venue`}
           name="venue"
+          type="text"
           required
           maxLength={200}
           value={form.venue}
@@ -99,6 +102,7 @@ function EventFields({ form, onChange, idPrefix }) {
         <input
           id={`${idPrefix}-category`}
           name="category"
+          type="text"
           required
           maxLength={100}
           value={form.category}
@@ -125,6 +129,7 @@ function EventFields({ form, onChange, idPrefix }) {
           name="ticket_price"
           type="number"
           min="0.01"
+          max="99999999.99"
           step="0.01"
           required
           value={form.ticket_price}
@@ -139,6 +144,7 @@ function EventFields({ form, onChange, idPrefix }) {
           name="seats_available"
           type="number"
           min="0"
+          max="2147483647"
           step="1"
           required
           value={form.seats_available}
@@ -404,6 +410,7 @@ export default function Admin() {
                   type="number"
                   name="seats"
                   min="1"
+                  max="2147483647"
                   step="1"
                   required
                   value={seatsToAdd}
