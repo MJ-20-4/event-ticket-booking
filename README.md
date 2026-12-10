@@ -10,6 +10,11 @@ FastAPI backend.
 - Book tickets and manage bookings, including cancellations.
 - Transaction-safe booking logic with seat deduction and restoration.
 - Admin tools to create, update, and delete events, and add seats.
+- Password reset with generic forgot-password responses and single-use,
+  15-minute reset tokens.
+- Strict request validation for email, password, event prices, seat counts,
+  and booking ticket quantities.
+- Client-side input length limits for authentication and event forms.
 
 ## Tech Stack
 
@@ -19,12 +24,15 @@ FastAPI backend.
 
 ## Test Report
 
-The last recorded backend test run passed all 36 tests. It reported one
-Starlette/httpx deprecation warning.
+The backend test suite passed all 47 tests. It reported one Starlette/httpx
+deprecation warning.
 
 ```text
-36 passed, 1 warning
+47 passed, 1 warning
 ```
+
+Password reset links are currently printed to the backend console. Configure a
+transactional email provider before using the flow in production.
 
 ## Manual QA
 
