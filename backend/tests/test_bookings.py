@@ -69,7 +69,7 @@ def test_booking_reduces_available_seats_and_returns_confirmed_booking(
 
 
 @pytest.mark.parametrize("tickets", [0, -1])
-def test_booking_non_positive_ticket_count_returns_bad_request_without_changing_seats(
+def test_booking_non_positive_ticket_count_returns_unprocessable_entity_without_changing_seats(
     client, auth_headers, admin_auth_headers, tickets
 ):
     event = _create_event(client, admin_auth_headers)
@@ -80,7 +80,7 @@ def test_booking_non_positive_ticket_count_returns_bad_request_without_changing_
         headers=auth_headers,
     )
 
-    assert response.status_code == 400
+    assert response.status_code == 422
     assert _get_event(client, event["id"])["seats_available"] == 10
 
 

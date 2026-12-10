@@ -1,13 +1,17 @@
 import os
 import secrets
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
+from dotenv import load_dotenv
 from jose import jwt
 from passlib.context import CryptContext
 
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
 SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_urlsafe(32)
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
 password_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 

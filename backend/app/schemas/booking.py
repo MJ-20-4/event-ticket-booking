@@ -18,7 +18,7 @@ class BookingEventOut(BaseModel):
 
 
 class BookingCreate(BaseModel):
-    tickets: int
+    tickets: int = Field(ge=1)
 
 
 class AddSeats(BaseModel):
