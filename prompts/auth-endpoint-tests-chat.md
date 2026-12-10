@@ -28,3 +28,18 @@ the environment, and the workspace also lacked the stated
 
 Save the chat to `prompts/`. Run `pytest` → red. **Commit:**
 `test: add failing tests for auth endpoints` (+ trailer).
+
+## User (follow-up)
+
+The workspace has no app or test fixture. Set up `backend/tests/conftest.py`,
+`backend/app/database.py`, and a minimal `backend/app/main.py`; run the auth
+tests to confirm they fail on the missing endpoints, and commit the Red phase.
+Then implement the SQLAlchemy user model, auth schemas, bcrypt password
+hashing, JWT creation/verification, and register/login/me routes. Run pytest
+again and commit the Green phase.
+
+## Assistant
+
+Added the backend test harness and minimal FastAPI app. All six tests failed
+with 404 responses in the Red phase, and that setup was committed. Implemented
+the auth endpoints; the six tests now pass.
