@@ -1,5 +1,8 @@
 # Event Ticket Booking
 
+- **Live Demo:** [https://event-ticket-booking-one.vercel.app](https://event-ticket-booking-one.vercel.app)
+- **Backend API:** [https://eventbooking-api-pl7y.onrender.com/docs](https://eventbooking-api-pl7y.onrender.com/docs)
+
 A full-stack event booking app with a React and Tailwind CSS frontend and a
 FastAPI backend.
 
