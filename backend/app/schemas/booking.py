@@ -4,6 +4,19 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
 
+class BookingEventOut(BaseModel):
+    name: str
+    starts_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+    @field_serializer("starts_at")
+    def serialize_starts_at(self, value: datetime) -> str:
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        return value.isoformat().replace("+00:00", "Z")
+
+
 class BookingCreate(BaseModel):
     tickets: int
 
@@ -20,6 +33,7 @@ class BookingOut(BaseModel):
     total_price: Decimal
     booked_at: datetime
     status: str
+    event: BookingEventOut
 
     model_config = ConfigDict(from_attributes=True)
 

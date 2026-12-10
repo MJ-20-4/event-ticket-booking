@@ -188,6 +188,9 @@ def test_get_my_bookings_returns_only_current_users_bookings(
     assert response.status_code == 200
     booking_ids = {booking["id"] for booking in response.json()}
     assert booking_ids == {first_booking_response.json()["id"]}
+    booking = response.json()[0]
+    assert booking["event"]["name"] == "Booking test event"
+    assert booking["event"]["starts_at"].endswith("Z")
 
 
 def test_booking_owner_can_cancel_before_event_and_seats_are_restored(
