@@ -85,6 +85,25 @@ npm install
 npm run dev
 ```
 
+## Demo Deployment (Render + Vercel)
+
+The repository includes a Render Blueprint in `render.yaml` and a Vercel SPA
+rewrite in `frontend/vercel.json`.
+
+1. In Render, create a Blueprint from this repository and use the free web
+   service and PostgreSQL plans. Set `FRONTEND_ORIGINS` and
+   `FRONTEND_BASE_URL` to the Vercel deployment origin.
+2. In Vercel, import the repository with `frontend` as the root directory and
+   set `VITE_API_BASE_URL` to the Render API URL ending in `/api`.
+3. Redeploy the backend after setting the Vercel origin. Render generates
+   `SECRET_KEY` and injects the PostgreSQL connection string.
+
+Free Render web services spin down when idle, and free PostgreSQL databases
+expire after 30 days without backups. This configuration is for a short-lived
+demo, not durable production hosting. Password-reset links are printed to the
+backend logs; configure email delivery before using password resets in
+production.
+
 ## My AI Usage
 
 I used GitHub Copilot in VS Code to help scaffold and implement backend and

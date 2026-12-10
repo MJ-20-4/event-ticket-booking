@@ -1,4 +1,5 @@
 import hashlib
+import os
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -25,6 +26,7 @@ router = APIRouter(tags=["auth"])
 _FORGOT_PASSWORD_RESPONSE = {
     "message": "If an account exists for this email, reset instructions will be sent."
 }
+_FRONTEND_BASE_URL = os.getenv("FRONTEND_BASE_URL", "http://localhost:5173").rstrip("/")
 
 
 def _hash_reset_token(token: str) -> str:
@@ -32,7 +34,7 @@ def _hash_reset_token(token: str) -> str:
 
 
 def send_password_reset_email(email: str, token: str) -> None:
-    print(f"Reset link: http://localhost:5173/reset-password?token={token}")
+    print(f"Reset link: {_FRONTEND_BASE_URL}/reset-password?token={token}")
 
 
 @router.post(

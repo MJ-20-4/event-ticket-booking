@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -7,6 +8,8 @@ from app.api.auth import router as auth_router
 from app.api.bookings import router as bookings_router
 from app.api.events import router as events_router
 from app.database import Base, engine
+
+frontend_origins = os.getenv("FRONTEND_ORIGINS", "http://localhost:5173")
 
 
 @asynccontextmanager
@@ -18,7 +21,11 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Event Ticket Booking System", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        origin.strip()
+        for origin in frontend_origins.split(",")
+        if origin.strip()
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
