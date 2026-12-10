@@ -1,0 +1,355 @@
+import { useEffect, useState } from 'react'
+import api from '../api'
+
+const initialFilters = {
+  name: '',
+  category: '',
+  min_price: '',
+  max_price: '',
+  date_from: '',
+  date_to: '',
+}
+
+function getErrorMessage(error, fallback) {
+  const detail = error.response?.data?.detail
+  if (typeof detail === 'string') return detail
+  if (Array.isArray(detail)) {
+    return detail.map((item) => item.msg).filter(Boolean).join(', ') || fallback
+  }
+  return error.response?.data?.message || fallback
+}
+
+function formatDateTime(value) {
+  return new Intl.DateTimeFormat(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(value))
+}
+
+function formatPrice(value) {
+  return new Intl.NumberFormat(undefined, {
+    style: 'currency',
+    currency: 'USD',
+  }).format(value)
+}
+
+export default function Events() {
+  const [events, setEvents] = useState([])
+  const [filters, setFilters] = useState(initialFilters)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [currentTime, setCurrentTime] = useState(() => Date.now())
+  const [bookingEventId, setBookingEventId] = useState(null)
+  const [bookedEventIds, setBookedEventIds] = useState([])
+  const [bookingError, setBookingError] = useState({})
+
+  useEffect(() => {
+    let isMounted = true
+
+    api.get('/events')
+      .then(({ data }) => {
+        if (isMounted) setEvents(data)
+      })
+      .catch((requestError) => {
+        if (isMounted) {
+          setError(getErrorMessage(requestError, 'Unable to load events. Please try again.'))
+        }
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false)
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  useEffect(() => {
+    const nextStart = events.reduce((nearestStart, eventItem) => {
+      const startsAt = new Date(eventItem.starts_at).getTime()
+      return startsAt > currentTime && startsAt < nearestStart
+        ? startsAt
+        : nearestStart
+    }, Number.POSITIVE_INFINITY)
+
+    if (!Number.isFinite(nextStart)) return undefined
+
+    const timeout = window.setTimeout(
+      () => setCurrentTime(Date.now()),
+      Math.min(nextStart - Date.now(), 2_147_483_647),
+    )
+
+    return () => window.clearTimeout(timeout)
+  }, [currentTime, events])
+
+  function updateFilter(event) {
+    const { name, value } = event.target
+    setFilters((currentFilters) => ({ ...currentFilters, [name]: value }))
+  }
+
+  async function handleSearch(event) {
+    event.preventDefault()
+    setError('')
+    setIsLoading(true)
+
+    const params = Object.fromEntries(
+      Object.entries(filters).filter(([, value]) => value !== ''),
+    )
+
+    try {
+      const { data } = await api.get('/events/search', { params })
+      setEvents(data)
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, 'Unable to search events. Please try again.'))
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  async function handleReset() {
+    setFilters(initialFilters)
+    setError('')
+    setIsLoading(true)
+
+    try {
+      const { data } = await api.get('/events')
+      setEvents(data)
+    } catch (requestError) {
+      setError(getErrorMessage(requestError, 'Unable to load events. Please try again.'))
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  async function handleBook(eventItem) {
+    setBookingEventId(eventItem.id)
+    setBookingError((currentErrors) => ({ ...currentErrors, [eventItem.id]: '' }))
+
+    try {
+      await api.post(`/events/${eventItem.id}/book`, { tickets: 1 })
+      setBookedEventIds((currentIds) => [...currentIds, eventItem.id])
+      setEvents((currentEvents) =>
+        currentEvents.map((currentEvent) =>
+          currentEvent.id === eventItem.id
+            ? { ...currentEvent, seats_available: currentEvent.seats_available - 1 }
+            : currentEvent,
+        ),
+      )
+    } catch (requestError) {
+      setBookingError((currentErrors) => ({
+        ...currentErrors,
+        [eventItem.id]: getErrorMessage(requestError, 'Unable to book this event. Please try again.'),
+      }))
+    } finally {
+      setBookingEventId(null)
+    }
+  }
+
+  return (
+    <section>
+      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+        Event Booking
+      </p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
+        Find your next event
+      </h1>
+      <p className="mt-3 max-w-2xl text-slate-600">
+        Browse upcoming events and manage your bookings from one place.
+      </p>
+
+      <form
+        onSubmit={handleSearch}
+        className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+      >
+        <h2 className="text-lg font-semibold text-slate-950">Find an event</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-sm font-medium text-slate-700">
+            Name
+            <input
+              type="search"
+              name="name"
+              value={filters.name}
+              onChange={updateFilter}
+              placeholder="Search event names"
+              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+            />
+          </label>
+          <label className="text-sm font-medium text-slate-700">
+            Category
+            <input
+              type="text"
+              name="category"
+              value={filters.category}
+              onChange={updateFilter}
+              placeholder="e.g. Music"
+              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+            />
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="text-sm font-medium text-slate-700">
+              Min price
+              <input
+                type="number"
+                name="min_price"
+                min="0"
+                step="0.01"
+                value={filters.min_price}
+                onChange={updateFilter}
+                placeholder="0"
+                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              />
+            </label>
+            <label className="text-sm font-medium text-slate-700">
+              Max price
+              <input
+                type="number"
+                name="max_price"
+                min={filters.min_price || '0'}
+                step="0.01"
+                value={filters.max_price}
+                onChange={updateFilter}
+                placeholder="Any"
+                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              />
+            </label>
+          </div>
+          <label className="text-sm font-medium text-slate-700">
+            Date from
+            <input
+              type="date"
+              name="date_from"
+              value={filters.date_from}
+              onChange={updateFilter}
+              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+            />
+          </label>
+          <label className="text-sm font-medium text-slate-700">
+            Date to
+            <input
+              type="date"
+              name="date_to"
+              min={filters.date_from || undefined}
+              value={filters.date_to}
+              onChange={updateFilter}
+              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+            />
+          </label>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Search events
+          </button>
+          <button
+            type="button"
+            onClick={handleReset}
+            disabled={isLoading}
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Clear filters
+          </button>
+        </div>
+      </form>
+
+      <div className="mt-10 flex items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-950">
+            Upcoming events
+          </h2>
+          {!isLoading && !error && (
+            <p className="mt-1 text-sm text-slate-600">
+              {events.length} {events.length === 1 ? 'event' : 'events'} found
+            </p>
+          )}
+        </div>
+      </div>
+
+      {error && (
+        <p className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+          {error}
+        </p>
+      )}
+
+      {isLoading ? (
+        <p className="mt-6 text-slate-600" role="status">Loading events…</p>
+      ) : !error && events.length === 0 ? (
+        <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-slate-600">
+          No upcoming events match your search.
+        </p>
+      ) : (
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {events.map((eventItem) => {
+            const hasStarted = new Date(eventItem.starts_at).getTime() <= currentTime
+            const isBooked = bookedEventIds.includes(eventItem.id)
+            const isBooking = bookingEventId === eventItem.id
+
+            return (
+              <article
+                key={eventItem.id}
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-semibold leading-snug text-slate-950">
+                    {eventItem.name}
+                  </h3>
+                  <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                    {eventItem.category}
+                  </span>
+                </div>
+                <dl className="mt-5 space-y-3 text-sm">
+                  <div>
+                    <dt className="font-medium text-slate-500">Venue</dt>
+                    <dd className="mt-0.5 text-slate-800">{eventItem.venue}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium text-slate-500">Date &amp; time</dt>
+                    <dd className="mt-0.5 text-slate-800">
+                      {formatDateTime(eventItem.starts_at)}
+                    </dd>
+                  </div>
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <dt className="font-medium text-slate-500">Price</dt>
+                      <dd className="mt-0.5 font-semibold text-slate-950">
+                        {formatPrice(eventItem.ticket_price)}
+                      </dd>
+                    </div>
+                    <div className="text-right">
+                      <dt className="font-medium text-slate-500">Seats available</dt>
+                      <dd className="mt-0.5 text-slate-800">
+                        {eventItem.seats_available}
+                      </dd>
+                    </div>
+                  </div>
+                </dl>
+                <div className="mt-auto pt-5">
+                  {bookingError[eventItem.id] && (
+                    <p className="mb-3 text-sm text-red-700" role="alert">
+                      {bookingError[eventItem.id]}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleBook(eventItem)}
+                    disabled={
+                      eventItem.seats_available === 0 ||
+                      hasStarted ||
+                      isBooking ||
+                      isBooked
+                    }
+                    className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                  >
+                    {isBooking ? 'Booking…' : isBooked ? 'Booked' : 'Book'}
+                  </button>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}
