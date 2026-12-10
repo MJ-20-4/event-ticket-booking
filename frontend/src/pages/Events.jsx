@@ -39,9 +39,11 @@ export default function Events() {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [currentTime, setCurrentTime] = useState(() => Date.now())
-  const [bookingEventId, setBookingEventId] = useState(null)
-  const [bookedEventIds, setBookedEventIds] = useState([])
-  const [bookingError, setBookingError] = useState({})
+  const [bookingEvent, setBookingEvent] = useState(null)
+  const [ticketCount, setTicketCount] = useState(1)
+  const [isBooking, setIsBooking] = useState(false)
+  const [bookingError, setBookingError] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
 
   useEffect(() => {
     let isMounted = true
@@ -121,27 +123,67 @@ export default function Events() {
     }
   }
 
-  async function handleBook(eventItem) {
-    setBookingEventId(eventItem.id)
-    setBookingError((currentErrors) => ({ ...currentErrors, [eventItem.id]: '' }))
+  function openBooking(eventItem) {
+    setBookingEvent(eventItem)
+    setTicketCount(1)
+    setBookingError('')
+    setSuccessMessage('')
+  }
 
+  async function handleBookingSubmit(event) {
+    event.preventDefault()
+    if (!bookingEvent) return
+
+    const tickets = Number(ticketCount)
+    if (
+      !Number.isInteger(tickets) ||
+      tickets < 1 ||
+      tickets > bookingEvent.seats_available
+    ) {
+      setBookingError(
+        `Enter a number of tickets between 1 and ${bookingEvent.seats_available}.`,
+      )
+      return
+    }
+
+    setBookingError('')
+    setIsBooking(true)
     try {
-      await api.post(`/events/${eventItem.id}/book`, { tickets: 1 })
-      setBookedEventIds((currentIds) => [...currentIds, eventItem.id])
+      await api.post(`/events/${bookingEvent.id}/book`, { tickets })
       setEvents((currentEvents) =>
         currentEvents.map((currentEvent) =>
-          currentEvent.id === eventItem.id
-            ? { ...currentEvent, seats_available: currentEvent.seats_available - 1 }
+          currentEvent.id === bookingEvent.id
+            ? {
+                ...currentEvent,
+                seats_available: currentEvent.seats_available - tickets,
+              }
             : currentEvent,
         ),
       )
+      setSuccessMessage(
+        `${tickets} ${tickets === 1 ? 'ticket' : 'tickets'} booked for ${bookingEvent.name}.`,
+      )
+      setBookingEvent(null)
+      setTicketCount(1)
+
+      try {
+        const { data } = await api.get('/events')
+        setEvents(data)
+        setError('')
+      } catch (refreshError) {
+        setError(
+          `Booking confirmed, but the event list could not be refreshed. ${getErrorMessage(
+            refreshError,
+            'Please refresh the page.',
+          )}`,
+        )
+      }
     } catch (requestError) {
-      setBookingError((currentErrors) => ({
-        ...currentErrors,
-        [eventItem.id]: getErrorMessage(requestError, 'Unable to book this event. Please try again.'),
-      }))
+      setBookingError(
+        getErrorMessage(requestError, 'Unable to book this event. Please try again.'),
+      )
     } finally {
-      setBookingEventId(null)
+      setIsBooking(false)
     }
   }
 
@@ -156,6 +198,23 @@ export default function Events() {
       <p className="mt-3 max-w-2xl text-slate-600">
         Browse upcoming events and manage your bookings from one place.
       </p>
+
+      {successMessage && (
+        <div
+          className="mt-6 flex items-center justify-between gap-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          role="status"
+          aria-live="polite"
+        >
+          <p>{successMessage}</p>
+          <button
+            type="button"
+            onClick={() => setSuccessMessage('')}
+            className="shrink-0 font-semibold hover:text-emerald-950"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       <form
         onSubmit={handleSearch}
@@ -283,8 +342,6 @@ export default function Events() {
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((eventItem) => {
             const hasStarted = new Date(eventItem.starts_at).getTime() <= currentTime
-            const isBooked = bookedEventIds.includes(eventItem.id)
-            const isBooking = bookingEventId === eventItem.id
 
             return (
               <article
@@ -326,28 +383,95 @@ export default function Events() {
                   </div>
                 </dl>
                 <div className="mt-auto pt-5">
-                  {bookingError[eventItem.id] && (
-                    <p className="mb-3 text-sm text-red-700" role="alert">
-                      {bookingError[eventItem.id]}
-                    </p>
-                  )}
                   <button
                     type="button"
-                    onClick={() => handleBook(eventItem)}
+                    onClick={() => openBooking(eventItem)}
                     disabled={
                       eventItem.seats_available === 0 ||
                       hasStarted ||
-                      isBooking ||
-                      isBooked
+                      isBooking
                     }
                     className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
                   >
-                    {isBooking ? 'Booking…' : isBooked ? 'Booked' : 'Book'}
+                    Book
                   </button>
                 </div>
               </article>
             )
           })}
+        </div>
+      )}
+
+      {bookingEvent && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="booking-modal-title"
+            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+          >
+            <h2
+              id="booking-modal-title"
+              className="text-xl font-bold tracking-tight text-slate-950"
+            >
+              Book {bookingEvent.name}
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Choose how many tickets you would like. {bookingEvent.seats_available}{' '}
+              {bookingEvent.seats_available === 1 ? 'seat is' : 'seats are'} available.
+            </p>
+
+            <form className="mt-6" onSubmit={handleBookingSubmit}>
+              <label
+                htmlFor="booking-ticket-count"
+                className="block text-sm font-medium text-slate-700"
+              >
+                Number of tickets
+              </label>
+              <input
+                id="booking-ticket-count"
+                name="tickets"
+                type="number"
+                min="1"
+                max={bookingEvent.seats_available}
+                step="1"
+                required
+                autoFocus
+                disabled={isBooking}
+                value={ticketCount}
+                onChange={(event) => setTicketCount(event.target.value)}
+                aria-describedby={bookingError ? 'booking-error' : undefined}
+                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              />
+              {bookingError && (
+                <p id="booking-error" className="mt-3 text-sm text-red-700" role="alert">
+                  {bookingError}
+                </p>
+              )}
+              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!isBooking) {
+                      setBookingEvent(null)
+                      setBookingError('')
+                    }
+                  }}
+                  disabled={isBooking}
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isBooking}
+                  className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isBooking ? 'Booking…' : 'Confirm booking'}
+                </button>
+              </div>
+            </form>
+          </section>
         </div>
       )}
     </section>
