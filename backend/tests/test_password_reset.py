@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 from app.api import auth as auth_api
@@ -99,6 +100,34 @@ def test_reset_password_with_invalid_token_returns_bad_request(client):
         "/api/auth/reset-password",
         json={
             "token": "invalid-reset-token",
+            "new_password": "New-strong-password-456!",
+        },
+    )
+
+    assert response.status_code == 400
+
+
+def test_reset_password_with_expired_token_returns_bad_request(
+    client, monkeypatch
+):
+    credentials = _register_user(client)
+    sent_emails = _capture_reset_email(monkeypatch)
+    forgot_response = client.post(
+        "/api/auth/forgot-password",
+        json={"email": credentials["email"]},
+    )
+    assert forgot_response.status_code == 200
+
+    class FutureDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.now(tz) + timedelta(minutes=16)
+
+    monkeypatch.setattr(auth_api, "datetime", FutureDateTime)
+    response = client.post(
+        "/api/auth/reset-password",
+        json={
+            "token": sent_emails[0]["token"],
             "new_password": "New-strong-password-456!",
         },
     )
