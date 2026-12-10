@@ -13,6 +13,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Events from './pages/Events'
 import MyBookings from './pages/MyBookings'
+import Admin from './pages/Admin'
 
 function Navigation({ role, onLogout }) {
   const navigate = useNavigate()
@@ -71,19 +72,6 @@ function Layout({ role, onLogout }) {
   )
 }
 
-function AdminPage() {
-  return (
-    <section>
-      <h1 className="text-2xl font-bold tracking-tight text-slate-950">
-        Admin
-      </h1>
-      <p className="mt-2 text-slate-600">
-        Manage events and available seats here.
-      </p>
-    </section>
-  )
-}
-
 function App() {
   const [role, setRole] = useState(() => localStorage.getItem('role'))
 
@@ -100,7 +88,12 @@ function App() {
         <Route element={<Layout role={role} onLogout={handleLogout} />}>
           <Route path="/" element={<Events />} />
           <Route path="/bookings" element={<MyBookings />} />
-          <Route path="/admin" element={<AdminPage />} />
+          <Route
+            path="/admin"
+            element={
+              role === 'admin' ? <Admin /> : <Navigate to="/" replace />
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
         <Route path="/login" element={<Login onAuthenticated={setRole} />} />
