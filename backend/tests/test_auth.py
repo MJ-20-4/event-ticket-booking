@@ -86,3 +86,17 @@ def test_me_without_token_returns_unauthorized(client):
     response = client.get("/api/auth/me")
 
     assert response.status_code == 401
+
+
+def test_auth_endpoint_allows_local_frontend_preflight(client):
+    response = client.options(
+        "/api/auth/register",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
