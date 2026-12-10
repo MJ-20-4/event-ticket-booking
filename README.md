@@ -1,25 +1,39 @@
 # Event Ticket Booking
 
-A full-stack event booking app with a React and Tailwind frontend and a FastAPI
-backend.
+A full-stack event booking app with a React and Tailwind CSS frontend and a
+FastAPI backend.
 
 ## Features
 
+- User authentication with JWT.
 - Browse and search upcoming events.
 - Book tickets and manage bookings, including cancellations.
-- Administer events, update details, delete events, and add seats.
+- Transaction-safe booking logic with seat deduction and restoration.
+- Admin tools to create, update, and delete events, and add seats.
 
-## QA test report
+## Tech Stack
+
+- **Backend:** Python, FastAPI, SQLAlchemy, Pytest, Passlib, and JWT.
+- **Frontend:** React, Vite, React Router, Tailwind CSS, and Axios.
+- **Database:** SQLite by default for local development.
+
+## Test Report
+
+The last recorded backend test run passed all 36 tests. It reported one
+Starlette/httpx deprecation warning.
+
+```text
+36 passed, 1 warning
+```
+
+## Manual QA
 
 The browser QA flow used an event named **Incubyte Test Event** with 10 seats:
 
 1. Booked 2 tickets; availability dropped from 10 to 8.
-2. Cancelled the booking; its status changed to `cancelled` and the 2 seats
-   were restored.
-3. Added 5 seats; availability increased from 10 to 15.
-
-The final count is 15 because cancellation restores the booked seats before
-the additional seats are added.
+2. Cancelled the booking; its status changed to `cancelled` and the seats were
+   restored, bringing availability back to 10.
+3. Added 5 seats; availability increased to 15.
 
 ## Screenshots
 
@@ -39,19 +53,23 @@ the additional seats are added.
 
 ![Admin dashboard](./screenshots/admin-dashboard.png)
 
-## Run locally
+## Run Locally
 
-Start the backend:
+### Backend
 
 ```bash
 cd backend
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-In another terminal, start the frontend:
+The API documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+### Frontend
+
+In another terminal:
 
 ```bash
 cd frontend
@@ -59,4 +77,13 @@ npm install
 npm run dev
 ```
 
-The API documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
+## My AI Usage
+
+I used GitHub Copilot in VS Code to help scaffold and implement backend and
+frontend features, draft tests, and troubleshoot integration issues. I reviewed
+the generated code and iterated on it using automated tests and browser QA,
+especially for booking rules such as seat availability and cancellation.
+
+Copilot accelerated repetitive implementation and test-writing work, while
+review and verification remained important for correctness. The repository
+contains selected saved prompt notes in the `prompts/` directory.
