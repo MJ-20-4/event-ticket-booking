@@ -11,6 +11,8 @@ import {
 } from 'react-router-dom'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 import Events from './pages/Events'
 import MyBookings from './pages/MyBookings'
 import Admin from './pages/Admin'
@@ -101,6 +103,8 @@ function App() {
           path="/register"
           element={<Register onAuthenticated={setRole} />}
         />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>
     </BrowserRouter>
   )

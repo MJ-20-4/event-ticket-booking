@@ -88,6 +88,14 @@ export default function Login({ onAuthenticated }) {
               className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
             />
           </label>
+          <p className="-mt-2 text-right text-sm">
+            <Link
+              to="/forgot-password"
+              className="font-semibold text-indigo-700 hover:text-indigo-900"
+            >
+              Forgot Password?
+            </Link>
+          </p>
           {error && (
             <p className="text-sm text-red-700" role="alert">
               {error}
