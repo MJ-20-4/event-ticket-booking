@@ -1,13 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.api.deps import get_current_user
 from app.core.security import (
-    ALGORITHM,
-    SECRET_KEY,
     create_access_token,
     hash_password,
     verify_password,
@@ -17,41 +14,6 @@ from app.models.user import User
 from app.schemas.auth import Token, UserCreate, UserOut
 
 router = APIRouter(tags=["auth"])
-bearer_scheme = HTTPBearer(auto_error=False)
-
-
-def _unauthorized() -> HTTPException:
-    return HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Could not validate credentials",
-        headers={"WWW-Authenticate": "Bearer"},
-    )
-
-
-def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
-    db: Session = Depends(get_db),
-) -> User:
-    if credentials is None:
-        raise _unauthorized()
-
-    try:
-        payload = jwt.decode(
-            credentials.credentials,
-            SECRET_KEY,
-            algorithms=[ALGORITHM],
-        )
-    except JWTError as exc:
-        raise _unauthorized() from exc
-
-    subject = payload.get("sub")
-    if not isinstance(subject, str):
-        raise _unauthorized()
-
-    user = db.scalar(select(User).where(User.email == subject))
-    if user is None:
-        raise _unauthorized()
-    return user
 
 
 @router.post(
@@ -95,7 +57,7 @@ def login(payload: UserCreate, db: Session = Depends(get_db)) -> Token:
         )
 
     return Token(
-        access_token=create_access_token(user.email),
+        access_token=create_access_token(user.email, user.role),
         token_type="bearer",
     )
 
