@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
+from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
@@ -77,6 +78,44 @@ def update_event(
         raise _code_conflict() from exc
     db.refresh(event)
     return event
+
+
+@router.get("/search", response_model=list[EventOut])
+def search_events(
+    name: str | None = None,
+    venue: str | None = None,
+    category: str | None = None,
+    min_price: Decimal | None = None,
+    max_price: Decimal | None = None,
+    date_from: date | None = None,
+    date_to: date | None = None,
+    db: Session = Depends(get_db),
+) -> list[Event]:
+    filters = [Event.starts_at >= datetime.now(timezone.utc)]
+
+    if name and name.strip():
+        filters.append(Event.name.ilike(f"%{name.strip()}%"))
+    if venue:
+        filters.append(Event.venue == venue)
+    if category:
+        filters.append(Event.category == category)
+    if min_price is not None:
+        filters.append(Event.ticket_price >= min_price)
+    if max_price is not None:
+        filters.append(Event.ticket_price <= max_price)
+    if date_from is not None:
+        starts_at = datetime.combine(date_from, time.min, tzinfo=timezone.utc)
+        filters.append(Event.starts_at >= starts_at)
+    if date_to is not None:
+        ends_at = datetime.combine(
+            date_to + timedelta(days=1),
+            time.min,
+            tzinfo=timezone.utc,
+        )
+        filters.append(Event.starts_at < ends_at)
+
+    statement = select(Event).where(*filters).order_by(Event.starts_at)
+    return list(db.scalars(statement))
 
 
 @router.get("", response_model=list[EventOut])

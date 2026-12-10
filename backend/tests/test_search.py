@@ -7,6 +7,7 @@ import pytest
 def seed_search_events(client, admin_auth_headers):
     base_date = datetime.now(timezone.utc).date() + timedelta(days=30)
     event_specs = [
+        ("SEARCH-000", "Past Symphony Matinee", "Harbor Hall", "concert", -31, 50),
         ("SEARCH-001", "Midnight Symphony", "Harbor Hall", "concert", 10, 45),
         ("SEARCH-002", "Modern Art Expo", "Gallery Annex", "exhibition", 20, 25),
         (
@@ -124,3 +125,14 @@ def test_search_combines_filters_with_and(client, seed_search_events):
     )
 
     assert _codes(response) == {"SEARCH-003"}
+
+
+def test_search_returns_only_upcoming_events(client, seed_search_events):
+    response = client.get("/api/events/search")
+
+    assert _codes(response) == {
+        "SEARCH-001",
+        "SEARCH-002",
+        "SEARCH-003",
+        "SEARCH-004",
+    }
