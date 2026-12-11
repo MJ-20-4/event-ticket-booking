@@ -88,7 +88,16 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout role={role} onLogout={handleLogout} />}>
-          <Route path="/" element={<Events />} />
+          <Route
+            path="/"
+            element={
+              role && localStorage.getItem('access_token') ? (
+                <Events />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
           <Route path="/bookings" element={<MyBookings />} />
           <Route
             path="/admin"
