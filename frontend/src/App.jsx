@@ -112,6 +112,10 @@ function App() {
           path="/register"
           element={<Register onAuthenticated={setRole} />}
         />
+        <Route
+          path="/admin-login"
+          element={<Login onAuthenticated={setRole} adminOnly />}
+        />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>

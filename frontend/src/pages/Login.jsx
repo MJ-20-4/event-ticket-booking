@@ -15,7 +15,7 @@ function getToken(data) {
   return data?.access_token ?? data?.token
 }
 
-export default function Login({ onAuthenticated }) {
+export default function Login({ onAuthenticated, adminOnly = false }) {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -34,6 +34,14 @@ export default function Login({ onAuthenticated }) {
 
       localStorage.setItem('access_token', token)
       const user = data.user ?? (data.id ? data : (await api.get('/auth/me')).data)
+      if (adminOnly && user.role !== 'admin') {
+        localStorage.removeItem('access_token')
+        localStorage.removeItem('role')
+        localStorage.removeItem('user')
+        setError('This account does not have administrator access.')
+        return
+      }
+
       localStorage.setItem('user', JSON.stringify(user))
       if (user.role) {
         localStorage.setItem('role', user.role)
@@ -42,6 +50,7 @@ export default function Login({ onAuthenticated }) {
       navigate('/')
     } catch (requestError) {
       localStorage.removeItem('access_token')
+      localStorage.removeItem('role')
       localStorage.removeItem('user')
       setError(getErrorMessage(requestError, 'Unable to sign in. Please try again.'))
     } finally {
@@ -56,10 +65,12 @@ export default function Login({ onAuthenticated }) {
           Event Booking
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
-          Welcome back
+          {adminOnly ? 'Admin sign in' : 'Welcome back'}
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Sign in to discover events and manage your bookings.
+          {adminOnly
+            ? 'Sign in with an administrator account to manage events.'
+            : 'Sign in to discover events and manage your bookings.'}
         </p>
 
         <form className="mt-7 space-y-5" onSubmit={handleSubmit}>
@@ -112,15 +123,38 @@ export default function Login({ onAuthenticated }) {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
-          Don’t have an account?{' '}
-          <Link
-            to="/register"
-            className="font-semibold text-indigo-700 hover:text-indigo-900"
-          >
-            Create one
-          </Link>
-        </p>
+        {adminOnly ? (
+          <p className="mt-6 text-center text-sm text-slate-600">
+            Not an administrator?{' '}
+            <Link
+              to="/login"
+              className="font-semibold text-indigo-700 hover:text-indigo-900"
+            >
+              User sign in
+            </Link>
+          </p>
+        ) : (
+          <>
+            <p className="mt-6 text-center text-sm text-slate-600">
+              Don’t have an account?{' '}
+              <Link
+                to="/register"
+                className="font-semibold text-indigo-700 hover:text-indigo-900"
+              >
+                Create one
+              </Link>
+            </p>
+            <p className="mt-3 text-center text-sm text-slate-600">
+              Administrator?{' '}
+              <Link
+                to="/admin-login"
+                className="font-semibold text-indigo-700 hover:text-indigo-900"
+              >
+                Admin sign in
+              </Link>
+            </p>
+          </>
+        )}
       </section>
     </main>
   )
