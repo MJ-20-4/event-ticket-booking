@@ -14,7 +14,7 @@ const emptyEventForm = {
 }
 
 const inputClass =
-  'mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100'
+  'mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3 py-2.5 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20'
 
 function getErrorMessage(error, fallback) {
   const detail = error.response?.data?.detail
@@ -83,7 +83,7 @@ function EventFields({
 }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <label className="text-sm font-medium text-slate-700">
+      <label className="text-sm font-medium text-ink-secondary">
         Event code
         <input
           id={`${idPrefix}-code`}
@@ -96,7 +96,7 @@ function EventFields({
           className={inputClass}
         />
       </label>
-      <label className="text-sm font-medium text-slate-700">
+      <label className="text-sm font-medium text-ink-secondary">
         Event name
         <input
           id={`${idPrefix}-name`}
@@ -109,7 +109,7 @@ function EventFields({
           className={inputClass}
         />
       </label>
-      <label className="text-sm font-medium text-slate-700">
+      <label className="text-sm font-medium text-ink-secondary">
         Venue
         <input
           id={`${idPrefix}-venue`}
@@ -122,7 +122,7 @@ function EventFields({
           className={inputClass}
         />
       </label>
-      <label className="text-sm font-medium text-slate-700">
+      <label className="text-sm font-medium text-ink-secondary">
         Category
         <input
           id={`${idPrefix}-category`}
@@ -135,7 +135,7 @@ function EventFields({
           className={inputClass}
         />
       </label>
-      <label className="text-sm font-medium text-slate-700">
+      <label className="text-sm font-medium text-ink-secondary">
         Date and time
         <input
           id={`${idPrefix}-starts-at`}
@@ -147,7 +147,7 @@ function EventFields({
           className={inputClass}
         />
       </label>
-      <label className="text-sm font-medium text-slate-700">
+      <label className="text-sm font-medium text-ink-secondary">
         Ticket price
         <input
           id={`${idPrefix}-ticket-price`}
@@ -162,7 +162,7 @@ function EventFields({
           className={inputClass}
         />
       </label>
-      <label className="text-sm font-medium text-slate-700 sm:col-span-2">
+      <label className="text-sm font-medium text-ink-secondary sm:col-span-2">
         Seats available
         <input
           id={`${idPrefix}-seats-available`}
@@ -179,8 +179,8 @@ function EventFields({
       </label>
       <div className="space-y-3 sm:col-span-2">
         <div>
-          <p className="text-sm font-medium text-slate-700">Event images</p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="text-sm font-medium text-ink-secondary">Event images</p>
+          <p className="mt-1 text-xs text-ink-muted">
             Add up to 5 image URLs for the event slideshow.
           </p>
         </div>
@@ -191,7 +191,7 @@ function EventFields({
           >
             <label
               htmlFor={`${idPrefix}-image-url-${index + 1}`}
-              className="block flex-1 text-sm font-medium text-slate-700"
+              className="block flex-1 text-sm font-medium text-ink-secondary"
             >
               Image URL {index + 1}
               <input
@@ -207,7 +207,7 @@ function EventFields({
               <button
                 type="button"
                 onClick={() => onRemoveImageUrl(index)}
-                className="mb-0.5 rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                className="mb-0.5 rounded-lg border border-strong px-3 py-2.5 text-sm font-medium text-ink-muted transition hover:bg-canvas"
                 aria-label={`Remove image URL ${index + 1}`}
               >
                 Remove
@@ -226,7 +226,7 @@ function EventFields({
                   onPreviewImages(imageUrls, activeIndex, form.name || 'Event')
                 }}
                 aria-label={`View image URL ${index + 1} full screen`}
-                className="mb-0.5 flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 p-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+                className="mb-0.5 flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-subtle p-1.5 text-xs font-medium text-ink-muted transition hover:bg-canvas"
               >
                 <img
                   src={imageUrl}
@@ -243,7 +243,7 @@ function EventFields({
           <button
             type="button"
             onClick={onAddImageUrl}
-            className="rounded-lg border border-indigo-200 px-3 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
+            className="rounded-lg border border-action-outline px-3 py-2 text-sm font-semibold text-action-link transition hover:bg-action-soft"
           >
             Add another image
           </button>
@@ -431,19 +431,19 @@ export default function Admin() {
 
   return (
     <section>
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+      <p className="text-sm font-semibold uppercase tracking-wide text-action-link">
         Event Booking
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
         Admin dashboard
       </h1>
-      <p className="mt-3 max-w-2xl text-slate-600">
+      <p className="mt-3 max-w-2xl text-ink-muted">
         Create and manage upcoming events, update event details, and add seats.
       </p>
 
       {successMessage && (
         <p
-          className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="mt-6 rounded-lg border border-status-success-border bg-status-success-bg px-4 py-3 text-sm text-status-success"
           role="status"
           aria-live="polite"
         >
@@ -452,7 +452,7 @@ export default function Admin() {
       )}
       {error && (
         <p
-          className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="mt-4 rounded-lg border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger"
           role="alert"
         >
           {error}
@@ -460,9 +460,9 @@ export default function Admin() {
       )}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <h2 className="text-xl font-semibold text-slate-950">Add an event</h2>
-          <p className="mt-1 text-sm text-slate-600">
+        <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-sm sm:p-6">
+          <h2 className="text-xl font-semibold text-ink">Add an event</h2>
+          <p className="mt-1 text-sm text-ink-muted">
             Create a new event for guests to book.
           </p>
           <form className="mt-5 space-y-5" onSubmit={handleCreate}>
@@ -480,7 +480,7 @@ export default function Admin() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
             >
               {isSubmitting ? 'Saving…' : 'Create event'}
             </button>
@@ -488,14 +488,14 @@ export default function Admin() {
         </section>
 
         <div className="space-y-6">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="text-xl font-semibold text-slate-950">
+          <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-sm sm:p-6">
+            <h2 className="text-xl font-semibold text-ink">
               Manage an event
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-ink-muted">
               Select an upcoming event to update, delete, or add seats.
             </p>
-            <label className="mt-5 block text-sm font-medium text-slate-700">
+            <label className="mt-5 block text-sm font-medium text-ink-secondary">
               Event
               <select
                 value={selectedEventId}
@@ -514,14 +514,14 @@ export default function Admin() {
               </select>
             </label>
             {!isLoading && events.length === 0 && (
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-ink-muted">
                 There are no upcoming events to manage.
               </p>
             )}
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="text-xl font-semibold text-slate-950">Update event</h2>
+          <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-sm sm:p-6">
+            <h2 className="text-xl font-semibold text-ink">Update event</h2>
             <form className="mt-5 space-y-5" onSubmit={handleUpdate}>
               <EventFields
                 form={updateForm}
@@ -537,17 +537,17 @@ export default function Admin() {
               <button
                 type="submit"
                 disabled={!selectedEvent || isSubmitting}
-                className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
               >
                 {isSubmitting ? 'Saving…' : 'Save event changes'}
               </button>
             </form>
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="text-xl font-semibold text-slate-950">Add seats</h2>
+          <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-sm sm:p-6">
+            <h2 className="text-xl font-semibold text-ink">Add seats</h2>
             <form className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end" onSubmit={handleAddSeats}>
-              <label className="block flex-1 text-sm font-medium text-slate-700">
+              <label className="block flex-1 text-sm font-medium text-ink-secondary">
                 Number of seats
                 <input
                   type="number"
@@ -565,23 +565,23 @@ export default function Admin() {
               <button
                 type="submit"
                 disabled={!selectedEvent || isSubmitting}
-                className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
               >
                 Add seats
               </button>
             </form>
           </section>
 
-          <section className="rounded-2xl border border-red-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 className="text-xl font-semibold text-slate-950">Delete event</h2>
-            <p className="mt-1 text-sm text-slate-600">
+          <section className="rounded-2xl border border-status-danger-border bg-surface p-5 shadow-sm sm:p-6">
+            <h2 className="text-xl font-semibold text-ink">Delete event</h2>
+            <p className="mt-1 text-sm text-ink-muted">
               Deleting an event cannot be undone.
             </p>
             <form className="mt-5" onSubmit={handleDelete}>
               <button
                 type="submit"
                 disabled={!selectedEvent || isSubmitting}
-                className="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50 focus:outline-none focus:ring-4 focus:ring-red-100 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-lg border border-status-danger-border px-4 py-2.5 text-sm font-semibold text-status-danger transition hover:bg-status-danger-bg focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
               >
                 Delete selected event
               </button>

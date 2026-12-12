@@ -1,1 +1,188 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-primary: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-surface-raised: #f1f3f6;
+  --bg-disabled: #e7e9ed;
+  --text-primary: #12203a;
+  --text-secondary: #3f526d;
+  --text-muted: #536780;
+  --text-disabled: #536780;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cdd7e3;
+  --accent-primary: #4f39f6;
+  --accent-hover: #422de5;
+  --text-on-accent: #ffffff;
+  --accent-link: #4f39f6;
+  --accent-soft: #eef0ff;
+  --border-accent-soft: #d9ddff;
+  --accent-secondary: #596ba4;
+  --accent-secondary-bg: #edf0f8;
+  --status-success: #2e6a4f;
+  --status-success-bg: #e9f4ed;
+  --status-success-border: #cde2d3;
+  --status-warning: #8d4a20;
+  --status-warning-bg: #fbf0e7;
+  --status-warning-border: #eed5c0;
+  --status-danger: #a34747;
+  --status-danger-bg: #f8eded;
+  --status-danger-border: #ead0d0;
+  --status-soldout: var(--status-danger);
+  --status-soldout-bg: var(--status-danger-bg);
+  --status-soldout-border: var(--status-danger-border);
+  --status-info: #405f7a;
+  --status-info-bg: #ebf1f5;
+  --status-info-border: #d5e0e8;
+  --seat-available: #405f7a;
+  --seat-available-bg: #ebf1f5;
+  --seat-selected: #ffffff;
+  --seat-selected-bg: var(--accent-primary);
+  --seat-unavailable: #596579;
+  --seat-unavailable-bg: #e4e8ef;
+  --focus-ring: #4f39f6;
+  --header-action: #211d52;
+  --header-action-hover: #302e6b;
+  --header-action-text: #ffffff;
+  --hero-start: #1e1a4d;
+  --hero-middle: #211d52;
+  --hero-end: #302e6b;
+  --hero-foreground: #f8fafc;
+  --hero-muted: #cbd1e7;
+  --hero-border: #48436e;
+  --hero-soft: #2a2559;
+  --hero-accent: #aab4ee;
+  --hero-action: #aab4ee;
+  --hero-action-hover: #bbc3f2;
+  --hero-action-text: #1e1a4d;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #101623;
+  --bg-surface: #151c2d;
+  --bg-surface-raised: #1c2638;
+  --bg-disabled: #303a4d;
+  --text-primary: #edf1f7;
+  --text-secondary: #c5ccda;
+  --text-muted: #a0aabc;
+  --text-disabled: #c5ccda;
+  --border-subtle: #2b3548;
+  --border-strong: #5f6e84;
+  --accent-primary: #8995e3;
+  --accent-hover: #a1abef;
+  --text-on-accent: #101827;
+  --accent-link: #aab4ee;
+  --accent-soft: #262d49;
+  --border-accent-soft: #3b4670;
+  --accent-secondary: #aab6e7;
+  --accent-secondary-bg: #252d45;
+  --status-success: #9bc9ad;
+  --status-success-bg: #14251d;
+  --status-success-border: #2d4939;
+  --status-warning: #e8b58c;
+  --status-warning-bg: #312319;
+  --status-warning-border: #60452d;
+  --status-danger: #e6a0a0;
+  --status-danger-bg: #311b20;
+  --status-danger-border: #5e343a;
+  --status-info: #9fc2dc;
+  --status-info-bg: #172634;
+  --status-info-border: #2b4558;
+  --seat-available: #9fc2dc;
+  --seat-available-bg: #172634;
+  --seat-selected: #101827;
+  --seat-selected-bg: var(--accent-primary);
+  --seat-unavailable: #c5ccda;
+  --seat-unavailable-bg: #303a4d;
+  --focus-ring: #a1abef;
+  --header-action: var(--accent-primary);
+  --header-action-hover: var(--accent-hover);
+  --header-action-text: var(--text-on-accent);
+  --hero-start: var(--bg-surface);
+  --hero-middle: var(--bg-surface);
+  --hero-end: var(--bg-surface-raised);
+  --hero-foreground: var(--text-primary);
+  --hero-muted: var(--text-secondary);
+  --hero-border: var(--border-subtle);
+  --hero-soft: var(--bg-surface-raised);
+  --hero-accent: var(--accent-link);
+  --hero-action: var(--accent-primary);
+  --hero-action-hover: var(--accent-hover);
+  --hero-action-text: var(--text-on-accent);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-primary);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-surface-raised);
+  --color-disabled: var(--bg-disabled);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-disabled: var(--text-disabled);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+  --color-action: var(--accent-primary);
+  --color-action-hover: var(--accent-hover);
+  --color-on-action: var(--text-on-accent);
+  --color-action-link: var(--accent-link);
+  --color-action-soft: var(--accent-soft);
+  --color-action-outline: var(--border-accent-soft);
+  --color-highlight: var(--accent-secondary);
+  --color-highlight-soft: var(--accent-secondary-bg);
+  --color-status-success: var(--status-success);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-success-border: var(--status-success-border);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-danger: var(--status-danger);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-danger-border: var(--status-danger-border);
+  --color-status-soldout: var(--status-soldout);
+  --color-status-soldout-bg: var(--status-soldout-bg);
+  --color-status-soldout-border: var(--status-soldout-border);
+  --color-status-info: var(--status-info);
+  --color-status-info-bg: var(--status-info-bg);
+  --color-status-info-border: var(--status-info-border);
+  --color-seat-available: var(--seat-available);
+  --color-seat-available-bg: var(--seat-available-bg);
+  --color-seat-selected: var(--seat-selected);
+  --color-seat-selected-bg: var(--seat-selected-bg);
+  --color-seat-unavailable: var(--seat-unavailable);
+  --color-seat-unavailable-bg: var(--seat-unavailable-bg);
+  --color-focus: var(--focus-ring);
+  --color-header-action: var(--header-action);
+  --color-header-action-hover: var(--header-action-hover);
+  --color-on-header-action: var(--header-action-text);
+  --color-hero-start: var(--hero-start);
+  --color-hero-middle: var(--hero-middle);
+  --color-hero-end: var(--hero-end);
+  --color-hero: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-border: var(--hero-border);
+  --color-hero-soft: var(--hero-soft);
+  --color-hero-accent: var(--hero-accent);
+  --color-hero-action: var(--hero-action);
+  --color-hero-action-hover: var(--hero-action-hover);
+  --color-hero-action-text: var(--hero-action-text);
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+::selection {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}

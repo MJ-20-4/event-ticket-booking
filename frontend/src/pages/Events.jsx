@@ -54,13 +54,13 @@ function EventImageSlideshow({ eventItem }) {
   const closeLightbox = useCallback(() => setIsLightboxOpen(false), [])
 
   return (
-    <div className="relative h-48 w-full bg-gradient-to-br from-indigo-100 via-violet-100 to-fuchsia-100">
+    <div className="relative h-48 w-full bg-gradient-to-br from-surface via-surface to-raised">
       {activeImage && failedImage !== activeImage ? (
         <button
           type="button"
           onClick={() => setIsLightboxOpen(true)}
           aria-label={`View ${eventItem.name} image full screen`}
-          className="absolute inset-0 h-full w-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-indigo-500"
+          className="absolute inset-0 h-full w-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-focus"
         >
           <img
             src={activeImage}
@@ -76,7 +76,7 @@ function EventImageSlideshow({ eventItem }) {
         </button>
       ) : (
         <div
-          className="flex h-full w-full items-center justify-center text-indigo-400"
+          className="flex h-full w-full items-center justify-center text-ink-muted"
           aria-hidden="true"
         >
           <svg
@@ -142,7 +142,7 @@ function EventImageSlideshow({ eventItem }) {
                 aria-label={`Show image ${index + 1} of ${slides.length} for ${eventItem.name}`}
                 aria-current={activeIndex === index ? 'true' : undefined}
                 className={`h-2 w-2 rounded-full transition ${
-                  activeIndex === index ? 'bg-white' : 'bg-white/55 hover:bg-white/80'
+                  activeIndex === index ? 'bg-white' : 'bg-white/55 hover:bg-white/75'
                 }`}
               />
             ))}
@@ -317,30 +317,26 @@ export default function Events({ isAuthenticated }) {
   }
 
   return (
-    <div className="bg-white">
-      <section className="relative overflow-hidden bg-indigo-950 text-white">
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(129,140,248,0.28),_transparent_48%)]"
-          aria-hidden="true"
-        />
+    <div className="bg-surface">
+      <section className="relative overflow-hidden border-b border-hero-border bg-gradient-to-br from-hero-start via-hero-middle to-hero-end text-hero">
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-24">
           <div className="relative z-10">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-100">
-              <span className="h-2 w-2 rounded-full bg-amber-300" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-soft px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-hero-muted">
+              <span className="h-2 w-2 rounded-full bg-hero-accent" />
               Your next great night starts here
             </p>
-            <h1 className="mt-7 max-w-2xl text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-7 max-w-2xl text-4xl font-semibold tracking-tight text-hero sm:text-5xl lg:text-6xl">
               Find your next{' '}
-              <span className="text-amber-300">favorite</span> live experience.
+              <span className="text-hero-accent">favorite</span> live experience.
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-indigo-100 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-7 text-hero-muted sm:text-lg">
               Discover events worth showing up for. Explore the lineup, compare
               dates and prices, and book when you’re ready.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#events"
-                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-sm font-bold text-indigo-950 shadow-lg shadow-black/10 transition hover:bg-amber-200 focus:outline-none focus:ring-4 focus:ring-amber-100/60"
+                className="inline-flex items-center gap-2 rounded-full bg-hero-action px-5 py-3 text-sm font-semibold text-hero-action-text shadow-sm transition hover:bg-hero-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25"
               >
                 Explore events
                 <svg
@@ -358,38 +354,38 @@ export default function Events({ isAuthenticated }) {
               {isAuthenticated ? (
                 <Link
                   to="/bookings"
-                  className="inline-flex items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/30"
+                  className="inline-flex items-center rounded-full border border-hero-border px-5 py-3 text-sm font-semibold text-hero transition hover:bg-hero-soft focus:outline-none focus:ring-4 focus:ring-focus/25"
                 >
                   View my bookings
                 </Link>
               ) : (
                 <Link
                   to="/register"
-                  className="inline-flex items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/30"
+                  className="inline-flex items-center rounded-full border border-hero-border px-5 py-3 text-sm font-semibold text-hero transition hover:bg-hero-soft focus:outline-none focus:ring-4 focus:ring-focus/25"
                 >
                   Create a free account
                 </Link>
               )}
             </div>
-            <p className="mt-4 text-sm text-indigo-200">
+            <p className="mt-4 text-sm text-hero-muted">
               Free to browse. An account is only needed when you book.
             </p>
-            <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
+            <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-hero-border pt-6">
               <div>
-                <p className="text-sm font-semibold text-white">Discover</p>
-                <p className="mt-1 text-xs leading-5 text-indigo-200">
+                <p className="text-sm font-semibold text-hero">Discover</p>
+                <p className="mt-1 text-xs leading-5 text-hero-muted">
                   Find a new favorite
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">Choose</p>
-                <p className="mt-1 text-xs leading-5 text-indigo-200">
+                <p className="text-sm font-semibold text-hero">Choose</p>
+                <p className="mt-1 text-xs leading-5 text-hero-muted">
                   Compare dates and prices
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">Go</p>
-                <p className="mt-1 text-xs leading-5 text-indigo-200">
+                <p className="text-sm font-semibold text-hero">Go</p>
+                <p className="mt-1 text-xs leading-5 text-hero-muted">
                   Keep tickets together
                 </p>
               </div>
@@ -398,10 +394,10 @@ export default function Events({ isAuthenticated }) {
 
           <div className="relative mx-auto w-full max-w-lg">
             <div
-              className="absolute -inset-4 rotate-3 rounded-[2rem] bg-amber-300/20 blur-sm"
+              className="absolute -inset-4 rotate-3 rounded-[2rem] bg-hero-accent/10 blur-sm"
               aria-hidden="true"
             />
-            <div className="relative aspect-[4/4.5] overflow-hidden rounded-[1.75rem] border border-white/15 bg-indigo-900 shadow-2xl shadow-black/30">
+            <div className="relative aspect-[4/4.5] overflow-hidden rounded-[1.75rem] border border-hero-border bg-raised shadow-lg shadow-black/10">
               <img
                 src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85"
                 alt="Audience enjoying a live music event"
@@ -410,7 +406,7 @@ export default function Events({ isAuthenticated }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-indigo-950/90 via-indigo-950/10 to-indigo-950/10" />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-hero-accent">
                   Make it a night
                 </p>
                 <p className="mt-2 max-w-xs text-2xl font-semibold leading-tight text-white sm:text-3xl">
@@ -418,8 +414,8 @@ export default function Events({ isAuthenticated }) {
                 </p>
               </div>
             </div>
-            <div className="absolute -left-3 top-8 max-w-[13rem] rounded-2xl border border-white/70 bg-white p-4 text-slate-950 shadow-xl sm:-left-8">
-              <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+            <div className="absolute -left-3 top-8 max-w-[13rem] rounded-2xl border border-subtle bg-surface p-4 text-ink shadow-md sm:-left-8">
+              <p className="text-xs font-semibold uppercase tracking-wide text-action-link">
                 Start exploring
               </p>
               <p className="mt-1 text-sm font-semibold leading-snug">
@@ -430,33 +426,33 @@ export default function Events({ isAuthenticated }) {
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-white">
+      <section className="border-b border-subtle bg-surface">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-highlight-soft text-highlight">
               01
             </span>
             <div>
-              <p className="font-semibold text-slate-950">Find your kind of event</p>
-              <p className="mt-1 text-sm text-slate-600">Search by name, category, date, or price.</p>
+              <p className="font-semibold text-ink">Find your kind of event</p>
+              <p className="mt-1 text-sm text-ink-muted">Search by name, category, date, or price.</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-800">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-action-soft text-action-link">
               02
             </span>
             <div>
-              <p className="font-semibold text-slate-950">Know before you go</p>
-              <p className="mt-1 text-sm text-slate-600">See event details, venue, and ticket availability.</p>
+              <p className="font-semibold text-ink">Know before you go</p>
+              <p className="mt-1 text-sm text-ink-muted">See event details, venue, and ticket availability.</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-highlight-soft text-highlight">
               03
             </span>
             <div>
-              <p className="font-semibold text-slate-950">Book when you’re ready</p>
-              <p className="mt-1 text-sm text-slate-600">Sign in only when it’s time to reserve your tickets.</p>
+              <p className="font-semibold text-ink">Book when you’re ready</p>
+              <p className="mt-1 text-sm text-ink-muted">Sign in only when it’s time to reserve your tickets.</p>
             </div>
           </div>
         </div>
@@ -464,24 +460,24 @@ export default function Events({ isAuthenticated }) {
 
       <section
         id="events"
-        className="scroll-mt-24 bg-[#f7f6f2] px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="scroll-mt-24 bg-canvas px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-action-link">
               Browse the lineup
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Events worth leaving home for.
             </h2>
-            <p className="mt-3 text-base leading-7 text-slate-600">
+            <p className="mt-3 text-base leading-7 text-ink-muted">
               Explore what’s coming up. No account needed to look around.
             </p>
           </div>
 
       {successMessage && (
         <div
-          className="mt-6 flex items-center justify-between gap-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="mt-6 flex items-center justify-between gap-4 rounded-lg border border-status-success-border bg-status-success-bg px-4 py-3 text-sm text-status-success"
           role="status"
           aria-live="polite"
         >
@@ -489,7 +485,7 @@ export default function Events({ isAuthenticated }) {
           <button
             type="button"
             onClick={() => setSuccessMessage('')}
-            className="shrink-0 font-semibold hover:text-emerald-950"
+            className="shrink-0 font-semibold hover:text-status-success"
           >
             Dismiss
           </button>
@@ -498,11 +494,11 @@ export default function Events({ isAuthenticated }) {
 
       <form
         onSubmit={handleSearch}
-        className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+        className="mt-8 rounded-2xl border border-subtle bg-surface p-5 shadow-sm sm:p-7"
       >
-        <h3 className="text-lg font-semibold text-slate-950">Refine your search</h3>
+        <h3 className="text-lg font-semibold text-ink">Refine your search</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="text-sm font-medium text-slate-700">
+          <label className="text-sm font-medium text-ink-secondary">
             Name
             <input
               type="search"
@@ -511,10 +507,10 @@ export default function Events({ isAuthenticated }) {
               value={filters.name}
               onChange={updateFilter}
               placeholder="Search event names"
-              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              className="mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3 py-2.5 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20"
             />
           </label>
-          <label className="text-sm font-medium text-slate-700">
+          <label className="text-sm font-medium text-ink-secondary">
             Category
             <input
               type="text"
@@ -523,11 +519,11 @@ export default function Events({ isAuthenticated }) {
               value={filters.category}
               onChange={updateFilter}
               placeholder="e.g. Music"
-              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              className="mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3 py-2.5 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20"
             />
           </label>
           <div className="grid grid-cols-2 gap-3">
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-ink-secondary">
               Min price
               <input
                 type="number"
@@ -538,10 +534,10 @@ export default function Events({ isAuthenticated }) {
                 value={filters.min_price}
                 onChange={updateFilter}
                 placeholder="0"
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                className="mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3 py-2.5 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20"
               />
             </label>
-            <label className="text-sm font-medium text-slate-700">
+            <label className="text-sm font-medium text-ink-secondary">
               Max price
               <input
                 type="number"
@@ -552,21 +548,21 @@ export default function Events({ isAuthenticated }) {
                 value={filters.max_price}
                 onChange={updateFilter}
                 placeholder="Any"
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                className="mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3 py-2.5 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20"
               />
             </label>
           </div>
-          <label className="text-sm font-medium text-slate-700">
+          <label className="text-sm font-medium text-ink-secondary">
             Date from
             <input
               type="date"
               name="date_from"
               value={filters.date_from}
               onChange={updateFilter}
-              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              className="mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3 py-2.5 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20"
             />
           </label>
-          <label className="text-sm font-medium text-slate-700">
+          <label className="text-sm font-medium text-ink-secondary">
             Date to
             <input
               type="date"
@@ -574,7 +570,7 @@ export default function Events({ isAuthenticated }) {
               min={filters.date_from || undefined}
               value={filters.date_to}
               onChange={updateFilter}
-              className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+              className="mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3 py-2.5 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20"
             />
           </label>
         </div>
@@ -582,7 +578,7 @@ export default function Events({ isAuthenticated }) {
           <button
             type="submit"
             disabled={isLoading}
-            className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
           >
             Search events
           </button>
@@ -590,7 +586,7 @@ export default function Events({ isAuthenticated }) {
             type="button"
             onClick={handleReset}
             disabled={isLoading}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg border border-strong bg-surface px-4 py-2.5 text-sm font-semibold text-ink-secondary transition hover:bg-canvas focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
           >
             Clear filters
           </button>
@@ -599,11 +595,11 @@ export default function Events({ isAuthenticated }) {
 
       <div className="mt-12 flex items-end justify-between gap-4">
         <div>
-          <h3 className="text-2xl font-bold tracking-tight text-slate-950">
+          <h3 className="text-2xl font-bold tracking-tight text-ink">
             Upcoming events
           </h3>
           {!isLoading && !error && (
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-ink-muted">
               {events.length} {events.length === 1 ? 'event' : 'events'} found
             </p>
           )}
@@ -611,16 +607,16 @@ export default function Events({ isAuthenticated }) {
       </div>
 
       {error && (
-        <p className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+        <p className="mt-5 rounded-lg border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger" role="alert">
           {error}
         </p>
       )}
 
       {isLoading ? (
-        <p className="mt-6 text-slate-600" role="status">Loading events…</p>
+        <p className="mt-6 text-ink-muted" role="status">Loading events…</p>
       ) : !error && events.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center sm:px-10">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700">
+        <div className="mt-6 rounded-2xl border border-dashed border-strong bg-surface px-6 py-12 text-center sm:px-10">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-action-soft text-action-link">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -634,12 +630,12 @@ export default function Events({ isAuthenticated }) {
             <path d="M12 7.5v2m0 2v2m0 2v2" />
           </svg>
         </span>
-        <h4 className="mt-4 text-lg font-semibold text-slate-950">
+        <h4 className="mt-4 text-lg font-semibold text-ink">
           {Object.values(filters).some(Boolean)
             ? 'No events match those filters.'
             : 'We’re lining up the next great events.'}
         </h4>
-        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-600">
+        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-ink-muted">
           {Object.values(filters).some(Boolean)
             ? 'Try adjusting your search, or clear the filters to see the full lineup.'
             : 'There are no upcoming events on sale right now. Check back soon to see what’s next.'}
@@ -647,7 +643,7 @@ export default function Events({ isAuthenticated }) {
         {!Object.values(filters).some(Boolean) && (
           <a
             href="#about"
-            className="mt-5 inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="mt-5 inline-flex rounded-full border border-strong px-4 py-2 text-sm font-semibold text-ink-secondary transition hover:bg-canvas"
           >
             About Event Booking
           </a>
@@ -661,39 +657,39 @@ export default function Events({ isAuthenticated }) {
             return (
               <article
                 key={eventItem.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
+                className="flex flex-col overflow-hidden rounded-2xl border border-subtle bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10"
               >
                 <EventImageSlideshow eventItem={eventItem} />
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-lg font-semibold leading-snug text-slate-950">
+                    <h3 className="text-lg font-semibold leading-snug text-ink">
                       {eventItem.name}
                     </h3>
-                    <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                    <span className="shrink-0 rounded-full bg-action-soft px-2.5 py-1 text-xs font-semibold text-action-link">
                       {eventItem.category}
                     </span>
                   </div>
                   <dl className="mt-5 space-y-3 text-sm">
                     <div>
-                      <dt className="font-medium text-slate-500">Venue</dt>
-                      <dd className="mt-0.5 text-slate-800">{eventItem.venue}</dd>
+                      <dt className="font-medium text-ink-muted">Venue</dt>
+                      <dd className="mt-0.5 text-ink-secondary">{eventItem.venue}</dd>
                     </div>
                     <div>
-                      <dt className="font-medium text-slate-500">Date &amp; time</dt>
-                      <dd className="mt-0.5 text-slate-800">
+                      <dt className="font-medium text-ink-muted">Date &amp; time</dt>
+                      <dd className="mt-0.5 text-ink-secondary">
                         {formatDateTime(eventItem.starts_at)}
                       </dd>
                     </div>
                     <div className="flex items-end justify-between gap-3">
                       <div>
-                        <dt className="font-medium text-slate-500">Price</dt>
-                        <dd className="mt-0.5 font-semibold text-slate-950">
+                        <dt className="font-medium text-ink-muted">Price</dt>
+                        <dd className="mt-0.5 font-semibold text-ink">
                           {formatPrice(eventItem.ticket_price)}
                         </dd>
                       </div>
                       <div className="text-right">
-                        <dt className="font-medium text-slate-500">Seats available</dt>
-                        <dd className="mt-0.5 text-slate-800">
+                        <dt className="font-medium text-ink-muted">Seats available</dt>
+                        <dd className="mt-0.5 text-ink-secondary">
                           {eventItem.seats_available}
                         </dd>
                       </div>
@@ -704,7 +700,11 @@ export default function Events({ isAuthenticated }) {
                       <button
                         type="button"
                         disabled
-                        className="w-full cursor-not-allowed rounded-full bg-slate-200 px-4 py-3 text-sm font-semibold text-slate-500"
+                        className={`w-full cursor-not-allowed rounded-full px-4 py-3 text-sm font-semibold ${
+                          eventItem.seats_available === 0
+                            ? 'bg-status-soldout-bg text-status-soldout'
+                            : 'bg-disabled text-ink-disabled'
+                        }`}
                       >
                         {eventItem.seats_available === 0 ? 'Sold out' : 'Event started'}
                       </button>
@@ -713,14 +713,14 @@ export default function Events({ isAuthenticated }) {
                         type="button"
                         onClick={() => openBooking(eventItem)}
                         disabled={isBooking}
-                        className="w-full rounded-full bg-indigo-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-900 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                        className="w-full rounded-full bg-action px-4 py-3 text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-muted"
                       >
                         Book tickets
                       </button>
                     ) : (
                       <Link
                         to="/login"
-                        className="block w-full rounded-full bg-indigo-950 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-indigo-900 focus:outline-none focus:ring-4 focus:ring-indigo-200"
+                        className="block w-full rounded-full bg-action px-4 py-3 text-center text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25"
                       >
                         Sign in to book
                       </Link>
@@ -739,15 +739,15 @@ export default function Events({ isAuthenticated }) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="booking-modal-title"
-            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+            className="w-full max-w-md rounded-2xl border border-subtle bg-surface p-6 shadow-2xl sm:p-8"
           >
             <h2
               id="booking-modal-title"
-              className="text-xl font-bold tracking-tight text-slate-950"
+              className="text-xl font-bold tracking-tight text-ink"
             >
               Book {bookingEvent.name}
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-ink-muted">
               Choose how many tickets you would like. {bookingEvent.seats_available}{' '}
               {bookingEvent.seats_available === 1 ? 'seat is' : 'seats are'} available.
             </p>
@@ -755,7 +755,7 @@ export default function Events({ isAuthenticated }) {
             <form className="mt-6" onSubmit={handleBookingSubmit}>
               <label
                 htmlFor="booking-ticket-count"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-sm font-medium text-ink-secondary"
               >
                 Number of tickets
               </label>
@@ -772,10 +772,10 @@ export default function Events({ isAuthenticated }) {
                 value={ticketCount}
                 onChange={(event) => setTicketCount(event.target.value)}
                 aria-describedby={bookingError ? 'booking-error' : undefined}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-3 text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                className="mt-1.5 block w-full rounded-lg border border-strong bg-surface px-3.5 py-3 text-ink outline-none focus:border-focus focus:ring-4 focus:ring-focus/20"
               />
               {bookingError && (
-                <p id="booking-error" className="mt-3 text-sm text-red-700" role="alert">
+                <p id="booking-error" className="mt-3 text-sm text-status-danger" role="alert">
                   {bookingError}
                 </p>
               )}
@@ -789,14 +789,14 @@ export default function Events({ isAuthenticated }) {
                     }
                   }}
                   disabled={isBooking}
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-lg border border-strong bg-surface px-4 py-2.5 text-sm font-semibold text-ink-secondary transition hover:bg-canvas focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isBooking}
-                  className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
                 >
                   {isBooking ? 'Booking…' : 'Confirm booking'}
                 </button>
@@ -810,38 +810,38 @@ export default function Events({ isAuthenticated }) {
 
       <section
         id="about"
-        className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="scroll-mt-24 bg-surface px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-action-link">
               About Event Booking
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               More time making memories. Less time finding the plan.
             </h2>
-            <p className="mt-5 leading-7 text-slate-600">
+            <p className="mt-5 leading-7 text-ink-muted">
               Event Booking brings event details and ticket booking together in
               one simple place. Browse freely, find something that feels right,
               and create an account only when you’re ready to book.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <article className="rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6">
-              <span className="text-sm font-bold text-indigo-700">01 / DISCOVER</span>
-              <h3 className="mt-4 text-lg font-semibold text-slate-950">
+            <article className="rounded-2xl border border-subtle bg-canvas p-6">
+              <span className="text-sm font-bold text-action-link">01 / DISCOVER</span>
+              <h3 className="mt-4 text-lg font-semibold text-ink">
                 A lineup made easy to explore
               </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-ink-muted">
                 Search events by name, category, price, or date and see the details at a glance.
               </p>
             </article>
-            <article className="rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6 sm:translate-y-8">
-              <span className="text-sm font-bold text-rose-700">02 / EXPERIENCE</span>
-              <h3 className="mt-4 text-lg font-semibold text-slate-950">
+            <article className="rounded-2xl border border-subtle bg-canvas p-6 sm:translate-y-8">
+              <span className="text-sm font-bold text-highlight">02 / EXPERIENCE</span>
+              <h3 className="mt-4 text-lg font-semibold text-ink">
                 Plans that turn into stories
               </h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-ink-muted">
                 From finding an event to keeping track of your tickets, the important details stay together.
               </p>
             </article>
@@ -850,22 +850,22 @@ export default function Events({ isAuthenticated }) {
       </section>
 
       {!isAuthenticated && (
-        <section className="bg-amber-300 px-4 py-12 sm:px-6 lg:px-8">
+        <section className="border-y border-subtle bg-canvas px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-950/70">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-action-link">
                 Ready when you are
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-indigo-950 sm:text-3xl">
-                Your next great plan is out there.
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                Your next great event is out there.
               </h2>
-              <p className="mt-2 text-sm text-indigo-950/75">
+              <p className="mt-2 text-sm text-ink-muted">
                 Create a free account when you’re ready to reserve tickets.
               </p>
             </div>
             <Link
               to="/register"
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-indigo-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-900 focus:outline-none focus:ring-4 focus:ring-white/70"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-action px-6 py-3 text-sm font-semibold text-on-action transition hover:bg-action-hover focus:outline-none focus:ring-4 focus:ring-focus/25"
             >
               Create an account
             </Link>
@@ -873,28 +873,28 @@ export default function Events({ isAuthenticated }) {
         </section>
       )}
 
-      <footer className="bg-indigo-950 px-4 py-8 text-indigo-100 sm:px-6 lg:px-8">
+      <footer className="border-t border-subtle bg-surface px-4 py-8 text-ink-secondary sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-semibold text-white">Event Booking</p>
-            <p className="mt-1 text-sm text-indigo-200">
+            <p className="font-semibold text-ink">Event Booking</p>
+            <p className="mt-1 text-sm text-ink-muted">
               Find your next favorite live experience.
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-sm">
-            <a href="#events" className="transition hover:text-amber-300">
+            <a href="#events" className="transition hover:text-action-link">
               Events
             </a>
-            <a href="#about" className="transition hover:text-amber-300">
+            <a href="#about" className="transition hover:text-action-link">
               About
             </a>
             {!isAuthenticated && (
-              <Link to="/login" className="transition hover:text-amber-300">
+              <Link to="/login" className="transition hover:text-action-link">
                 Sign in
               </Link>
             )}
           </div>
-          <p className="text-xs text-indigo-300">
+          <p className="text-xs text-ink-muted">
             © {new Date().getFullYear()} Event Booking
           </p>
         </div>

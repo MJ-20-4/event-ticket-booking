@@ -108,19 +108,19 @@ export default function MyBookings() {
 
   return (
     <section>
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
+      <p className="text-sm font-semibold uppercase tracking-wide text-action-link">
         Your account
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
         My Bookings
       </h1>
-      <p className="mt-3 max-w-2xl text-slate-600">
+      <p className="mt-3 max-w-2xl text-ink-muted">
         Review your tickets and manage upcoming event bookings.
       </p>
 
       {error && (
         <p
-          className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="mt-6 rounded-lg border border-status-danger-border bg-status-danger-bg px-4 py-3 text-sm text-status-danger"
           role="alert"
         >
           {error}
@@ -128,11 +128,11 @@ export default function MyBookings() {
       )}
 
       {isLoading ? (
-        <p className="mt-8 text-slate-600" role="status">
+        <p className="mt-8 text-ink-muted" role="status">
           Loading your bookings…
         </p>
       ) : !error && bookings.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-slate-600">
+        <p className="mt-8 rounded-xl border border-dashed border-strong bg-surface px-5 py-10 text-center text-ink-muted">
           You don’t have any bookings yet.
         </p>
       ) : (
@@ -145,18 +145,18 @@ export default function MyBookings() {
             const isCancelling = cancellingBookingId === booking.id
             const statusClass =
               booking.status === 'confirmed'
-                ? 'bg-emerald-50 text-emerald-700'
-                : 'bg-slate-100 text-slate-600'
+                ? 'bg-status-success-bg text-status-success'
+                : 'bg-raised text-ink-muted'
 
             return (
               <li
                 key={booking.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                className="rounded-2xl border border-subtle bg-surface p-5 shadow-sm sm:p-6"
               >
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="text-lg font-semibold text-slate-950">
+                      <h2 className="text-lg font-semibold text-ink">
                         {booking.event.name}
                       </h2>
                       <span
@@ -165,23 +165,23 @@ export default function MyBookings() {
                         {booking.status}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm text-slate-600">
+                    <p className="mt-2 text-sm text-ink-muted">
                       {formatDateTime(booking.event.starts_at)}
                     </p>
                     <dl className="mt-5 grid grid-cols-2 gap-4 sm:max-w-md">
                       <div>
-                        <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                        <dt className="text-xs font-medium uppercase tracking-wide text-ink-muted">
                           Tickets
                         </dt>
-                        <dd className="mt-1 font-semibold text-slate-900">
+                        <dd className="mt-1 font-semibold text-ink">
                           {booking.tickets}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                        <dt className="text-xs font-medium uppercase tracking-wide text-ink-muted">
                           Total price
                         </dt>
-                        <dd className="mt-1 font-semibold text-slate-900">
+                        <dd className="mt-1 font-semibold text-ink">
                           {formatPrice(booking.total_price)}
                         </dd>
                       </div>
@@ -193,7 +193,7 @@ export default function MyBookings() {
                       type="button"
                       onClick={() => handleCancel(booking)}
                       disabled={cancellingBookingId !== null}
-                      className="shrink-0 rounded-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-50 focus:outline-none focus:ring-4 focus:ring-red-100 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="shrink-0 rounded-lg border border-status-danger-border px-4 py-2.5 text-sm font-semibold text-status-danger transition hover:bg-status-danger-bg focus:outline-none focus:ring-4 focus:ring-focus/25 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-disabled"
                     >
                       {isCancelling ? 'Cancelling…' : 'Cancel'}
                     </button>
