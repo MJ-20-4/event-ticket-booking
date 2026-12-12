@@ -168,18 +168,6 @@
   --color-hero-action: var(--hero-action);
   --color-hero-action-hover: var(--hero-action-hover);
   --color-hero-action-text: var(--hero-action-text);
-  .animate-float,
-.animate-glow {
-  animation: none; /* Disables animation by default (light mode) */
-}
-
-:root[data-theme='dark'] .animate-float {
-  animation: var(--animate-float); /* Enables in dark mode */
-}
-
-:root[data-theme='dark'] .animate-glow {
-  animation: var(--animate-glow); /* Enables in dark mode */
-}
 }
 
 html {
@@ -197,21 +185,4 @@ body {
 ::selection {
   background: var(--accent-primary);
   color: var(--text-on-accent);
-}
-
-
-
-@theme {
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-glow: glow 8s ease-in-out infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-
-  @keyframes glow {
-    0%, 100% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(1.1); }
-  }
 }
