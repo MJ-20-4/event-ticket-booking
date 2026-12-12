@@ -5,3 +5,9 @@ test.db
 .env
 .env.*
 !.env.example
+
+# Ignore root junk
+node_modules/
+package.json
+package-lock.json
+*.db
