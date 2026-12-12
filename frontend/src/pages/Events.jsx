@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import api from '../api'
+import ImageLightbox from '../components/ImageLightbox'
 
 const initialFilters = {
   name: '',
@@ -31,6 +32,133 @@ function formatPrice(value) {
     style: 'currency',
     currency: 'USD',
   }).format(value)
+}
+
+function EventImageSlideshow({ eventItem }) {
+  const imageUrls = Array.isArray(eventItem.image_urls)
+    ? eventItem.image_urls
+        .filter((imageUrl) => typeof imageUrl === 'string' && imageUrl.trim())
+        .slice(0, 5)
+    : []
+  const slides = imageUrls.length
+    ? imageUrls
+    : eventItem.image_url
+      ? [eventItem.image_url]
+      : []
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const activeIndex = slides.length ? currentIndex % slides.length : 0
+  const activeImage = slides[activeIndex]
+  const [failedImage, setFailedImage] = useState('')
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false)
+  const closeLightbox = useCallback(() => setIsLightboxOpen(false), [])
+
+  return (
+    <div className="relative h-48 w-full bg-gradient-to-br from-indigo-100 via-violet-100 to-fuchsia-100">
+      {activeImage && failedImage !== activeImage ? (
+        <button
+          type="button"
+          onClick={() => setIsLightboxOpen(true)}
+          aria-label={`View ${eventItem.name} image full screen`}
+          className="absolute inset-0 h-full w-full cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-indigo-500"
+        >
+          <img
+            src={activeImage}
+            alt={
+              slides.length > 1
+                ? `${eventItem.name}, image ${activeIndex + 1} of ${slides.length}`
+                : eventItem.name
+            }
+            loading="lazy"
+            onError={() => setFailedImage(activeImage)}
+            className="h-full w-full object-cover"
+          />
+        </button>
+      ) : (
+        <div
+          className="flex h-full w-full items-center justify-center text-indigo-400"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="h-12 w-12"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <circle cx="8.5" cy="9" r="1.5" />
+            <path d="m21 15-5-5L5 20" />
+          </svg>
+        </div>
+      )}
+      {slides.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() =>
+              setCurrentIndex((index) => (index - 1 + slides.length) % slides.length)
+            }
+            aria-label={`Previous image for ${eventItem.name}`}
+            className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/55 text-white shadow transition hover:bg-slate-950/75 focus:outline-none focus:ring-4 focus:ring-white/70"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCurrentIndex((index) => (index + 1) % slides.length)}
+            aria-label={`Next image for ${eventItem.name}`}
+            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-slate-950/55 text-white shadow transition hover:bg-slate-950/75 focus:outline-none focus:ring-4 focus:ring-white/70"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-slate-950/45 px-2.5 py-1.5">
+            {slides.map((imageUrl, index) => (
+              <button
+                key={`${imageUrl}-${index}`}
+                type="button"
+                onClick={() => setCurrentIndex(index)}
+                aria-label={`Show image ${index + 1} of ${slides.length} for ${eventItem.name}`}
+                aria-current={activeIndex === index ? 'true' : undefined}
+                className={`h-2 w-2 rounded-full transition ${
+                  activeIndex === index ? 'bg-white' : 'bg-white/55 hover:bg-white/80'
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+      {isLightboxOpen && activeImage && failedImage !== activeImage && (
+        <ImageLightbox
+          images={slides}
+          initialIndex={activeIndex}
+          onIndexChange={setCurrentIndex}
+          onClose={closeLightbox}
+          title={eventItem.name}
+        />
+      )}
+    </div>
+  )
 }
 
 export default function Events() {
@@ -352,32 +480,7 @@ export default function Events() {
                 key={eventItem.id}
                 className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                {eventItem.image_url ? (
-                  <img
-                    src={eventItem.image_url}
-                    alt={eventItem.name}
-                    loading="lazy"
-                    className="h-48 w-full rounded-t-2xl object-cover"
-                  />
-                ) : (
-                  <div
-                    className="flex h-48 w-full items-center justify-center rounded-t-2xl bg-gradient-to-br from-indigo-100 via-violet-100 to-fuchsia-100 text-indigo-400"
-                    aria-hidden="true"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      className="h-12 w-12"
-                    >
-                      <rect x="3" y="4" width="18" height="16" rx="2" />
-                      <circle cx="8.5" cy="9" r="1.5" />
-                      <path d="m21 15-5-5L5 20" />
-                    </svg>
-                  </div>
-                )}
+                <EventImageSlideshow eventItem={eventItem} />
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-lg font-semibold leading-snug text-slate-950">

@@ -13,6 +13,7 @@ FastAPI backend.
 - Book tickets and manage bookings, including cancellations.
 - Transaction-safe booking logic with seat deduction and restoration.
 - Admin tools to create, update, and delete events, and add seats.
+- Event galleries support up to five image URLs with a navigable slideshow.
 - Password reset with generic forgot-password responses and single-use,
   15-minute reset tokens.
 - Strict request validation for email, password, event prices, seat counts,
@@ -27,11 +28,11 @@ FastAPI backend.
 
 ## Test Report
 
-The backend test suite passed all 47 tests. It reported one Starlette/httpx
+The backend test suite passed all 51 tests. It reported one Starlette/httpx
 deprecation warning.
 
 ```text
-47 passed, 1 warning
+51 passed, 1 warning
 ```
 
 Password reset links are currently printed to the backend console. Configure a

@@ -32,6 +32,7 @@ def test_admin_can_create_event(client, admin_auth_headers):
     assert event["venue"] == payload["venue"]
     assert event["category"] == payload["category"]
     assert event["image_url"] == payload["image_url"]
+    assert event["image_urls"] == [payload["image_url"]]
     returned_starts_at = datetime.fromisoformat(
         event["starts_at"].replace("Z", "+00:00")
     )
@@ -59,6 +60,62 @@ def test_admin_can_update_event_image_url(client, admin_auth_headers):
 
     assert response.status_code == 200
     assert response.json()["image_url"] == updated_image_url
+    assert response.json()["image_urls"] == [updated_image_url]
+
+
+def test_admin_can_create_event_with_multiple_images(client, admin_auth_headers):
+    image_urls = [
+        "https://example.com/concert-1.jpg",
+        "https://example.com/concert-2.jpg",
+        "https://example.com/concert-3.jpg",
+    ]
+
+    response = client.post(
+        "/api/events",
+        json=_event_payload(image_urls=image_urls),
+        headers=admin_auth_headers,
+    )
+
+    assert response.status_code == 201
+    assert response.json()["image_urls"] == image_urls
+    assert response.json()["image_url"] == image_urls[0]
+
+
+def test_admin_can_update_event_with_multiple_images(client, admin_auth_headers):
+    create_response = client.post(
+        "/api/events",
+        json=_event_payload(),
+        headers=admin_auth_headers,
+    )
+    assert create_response.status_code == 201
+
+    image_urls = [
+        "https://example.com/concert-1.jpg",
+        "https://example.com/concert-2.jpg",
+    ]
+    response = client.put(
+        f"/api/events/{create_response.json()['id']}",
+        json={"image_urls": image_urls},
+        headers=admin_auth_headers,
+    )
+
+    assert response.status_code == 200
+    assert response.json()["image_urls"] == image_urls
+    assert response.json()["image_url"] == image_urls[0]
+
+
+def test_creating_event_with_more_than_five_images_returns_validation_error(
+    client, admin_auth_headers
+):
+    response = client.post(
+        "/api/events",
+        json=_event_payload(
+            image_urls=[f"https://example.com/concert-{index}.jpg" for index in range(6)]
+        ),
+        headers=admin_auth_headers,
+    )
+
+    assert response.status_code == 422
 
 
 def test_non_admin_cannot_create_event(client, auth_headers):

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import api from '../api'
+import ImageLightbox from '../components/ImageLightbox'
 
 const emptyEventForm = {
   code: '',
@@ -9,7 +10,7 @@ const emptyEventForm = {
   starts_at: '',
   ticket_price: '',
   seats_available: '0',
-  image_url: '',
+  image_urls: [''],
 }
 
 const inputClass =
@@ -33,6 +34,10 @@ function toLocalDateTime(value) {
 }
 
 function toEventForm(event) {
+  const imageUrls = Array.isArray(event.image_urls)
+    ? event.image_urls.filter(Boolean)
+    : []
+
   return {
     code: event.code,
     name: event.name,
@@ -41,11 +46,19 @@ function toEventForm(event) {
     starts_at: toLocalDateTime(event.starts_at),
     ticket_price: String(event.ticket_price),
     seats_available: String(event.seats_available),
-    image_url: event.image_url ?? '',
+    image_urls: imageUrls.length
+      ? imageUrls
+      : event.image_url
+        ? [event.image_url]
+        : [''],
   }
 }
 
 function toEventPayload(form) {
+  const imageUrls = form.image_urls
+    .map((imageUrl) => imageUrl.trim())
+    .filter(Boolean)
+
   return {
     code: form.code.trim(),
     name: form.name.trim(),
@@ -54,11 +67,20 @@ function toEventPayload(form) {
     starts_at: new Date(form.starts_at).toISOString(),
     ticket_price: Number(form.ticket_price),
     seats_available: Number(form.seats_available),
-    image_url: form.image_url.trim() || null,
+    image_url: imageUrls[0] || null,
+    image_urls: imageUrls,
   }
 }
 
-function EventFields({ form, onChange, idPrefix }) {
+function EventFields({
+  form,
+  onChange,
+  onImageUrlChange,
+  onAddImageUrl,
+  onRemoveImageUrl,
+  onPreviewImages,
+  idPrefix,
+}) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="text-sm font-medium text-slate-700">
@@ -155,18 +177,78 @@ function EventFields({ form, onChange, idPrefix }) {
           className={inputClass}
         />
       </label>
-      <label className="text-sm font-medium text-slate-700 sm:col-span-2">
-        Image URL
-        <input
-          id={`${idPrefix}-image-url`}
-          name="image_url"
-          type="url"
-          value={form.image_url}
-          onChange={onChange}
-          placeholder="https://example.com/event-image.jpg"
-          className={inputClass}
-        />
-      </label>
+      <div className="space-y-3 sm:col-span-2">
+        <div>
+          <p className="text-sm font-medium text-slate-700">Event images</p>
+          <p className="mt-1 text-xs text-slate-500">
+            Add up to 5 image URLs for the event slideshow.
+          </p>
+        </div>
+        {form.image_urls.map((imageUrl, index) => (
+          <div
+            key={`${idPrefix}-image-url-${index}`}
+            className="flex items-end gap-2"
+          >
+            <label
+              htmlFor={`${idPrefix}-image-url-${index + 1}`}
+              className="block flex-1 text-sm font-medium text-slate-700"
+            >
+              Image URL {index + 1}
+              <input
+                id={`${idPrefix}-image-url-${index + 1}`}
+                type="url"
+                value={imageUrl}
+                onChange={(event) => onImageUrlChange(index, event.target.value)}
+                placeholder="https://example.com/event-image.jpg"
+                className={inputClass}
+              />
+            </label>
+            {form.image_urls.length > 1 && (
+              <button
+                type="button"
+                onClick={() => onRemoveImageUrl(index)}
+                className="mb-0.5 rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                aria-label={`Remove image URL ${index + 1}`}
+              >
+                Remove
+              </button>
+            )}
+            {imageUrl.trim() && (
+              <button
+                type="button"
+                onClick={() => {
+                  const imageUrls = form.image_urls
+                    .map((url) => url.trim())
+                    .filter(Boolean)
+                  const activeIndex = form.image_urls
+                    .slice(0, index)
+                    .filter((url) => url.trim()).length
+                  onPreviewImages(imageUrls, activeIndex, form.name || 'Event')
+                }}
+                aria-label={`View image URL ${index + 1} full screen`}
+                className="mb-0.5 flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 p-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+              >
+                <img
+                  src={imageUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-10 w-14 rounded object-cover"
+                />
+                <span className="sr-only">Preview image</span>
+              </button>
+            )}
+          </div>
+        ))}
+        {form.image_urls.length < 5 && (
+          <button
+            type="button"
+            onClick={onAddImageUrl}
+            className="rounded-lg border border-indigo-200 px-3 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
+          >
+            Add another image
+          </button>
+        )}
+      </div>
     </div>
   )
 }
@@ -179,8 +261,10 @@ export default function Admin() {
   const [successMessage, setSuccessMessage] = useState('')
   const [createForm, setCreateForm] = useState(emptyEventForm)
   const [updateForm, setUpdateForm] = useState(emptyEventForm)
+  const [lightbox, setLightbox] = useState(null)
   const [selectedEventId, setSelectedEventId] = useState('')
   const [seatsToAdd, setSeatsToAdd] = useState('1')
+  const closeLightbox = useCallback(() => setLightbox(null), [])
 
   useEffect(() => {
     let isMounted = true
@@ -213,6 +297,38 @@ export default function Admin() {
     return (event) => {
       const { name, value } = event.target
       setForm((currentForm) => ({ ...currentForm, [name]: value }))
+    }
+  }
+
+  function updateImageUrlState(setForm) {
+    return (index, value) => {
+      setForm((currentForm) => ({
+        ...currentForm,
+        image_urls: currentForm.image_urls.map((imageUrl, imageIndex) =>
+          imageIndex === index ? value : imageUrl,
+        ),
+      }))
+    }
+  }
+
+  function addImageUrlState(setForm) {
+    return () => {
+      setForm((currentForm) =>
+        currentForm.image_urls.length < 5
+          ? { ...currentForm, image_urls: [...currentForm.image_urls, ''] }
+          : currentForm,
+      )
+    }
+  }
+
+  function removeImageUrlState(setForm) {
+    return (index) => {
+      setForm((currentForm) => ({
+        ...currentForm,
+        image_urls: currentForm.image_urls.filter(
+          (_, imageIndex) => imageIndex !== index,
+        ),
+      }))
     }
   }
 
@@ -353,6 +469,12 @@ export default function Admin() {
             <EventFields
               form={createForm}
               onChange={updateFormState(setCreateForm)}
+              onImageUrlChange={updateImageUrlState(setCreateForm)}
+              onAddImageUrl={addImageUrlState(setCreateForm)}
+              onRemoveImageUrl={removeImageUrlState(setCreateForm)}
+              onPreviewImages={(images, index, title) =>
+                setLightbox({ images, index, title })
+              }
               idPrefix="create-event"
             />
             <button
@@ -404,6 +526,12 @@ export default function Admin() {
               <EventFields
                 form={updateForm}
                 onChange={updateFormState(setUpdateForm)}
+                onImageUrlChange={updateImageUrlState(setUpdateForm)}
+                onAddImageUrl={addImageUrlState(setUpdateForm)}
+                onRemoveImageUrl={removeImageUrlState(setUpdateForm)}
+                onPreviewImages={(images, index, title) =>
+                  setLightbox({ images, index, title })
+                }
                 idPrefix="update-event"
               />
               <button
@@ -461,6 +589,14 @@ export default function Admin() {
           </section>
         </div>
       </div>
+      {lightbox && (
+        <ImageLightbox
+          images={lightbox.images}
+          initialIndex={lightbox.index}
+          onClose={closeLightbox}
+          title={lightbox.title}
+        />
+      )}
     </section>
   )
 }
