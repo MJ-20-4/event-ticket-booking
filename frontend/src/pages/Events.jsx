@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import api from '../api'
 import ImageLightbox from '../components/ImageLightbox'
 
@@ -161,7 +162,7 @@ function EventImageSlideshow({ eventItem }) {
   )
 }
 
-export default function Events() {
+export default function Events({ isAuthenticated }) {
   const [events, setEvents] = useState([])
   const [filters, setFilters] = useState(initialFilters)
   const [isLoading, setIsLoading] = useState(true)
@@ -316,16 +317,167 @@ export default function Events() {
   }
 
   return (
-    <section>
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
-        Event Booking
-      </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">
-        Find your next event
-      </h1>
-      <p className="mt-3 max-w-2xl text-slate-600">
-        Browse upcoming events and manage your bookings from one place.
-      </p>
+    <div className="bg-white">
+      <section className="relative overflow-hidden bg-indigo-950 text-white">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(129,140,248,0.28),_transparent_48%)]"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-24">
+          <div className="relative z-10">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-indigo-100">
+              <span className="h-2 w-2 rounded-full bg-amber-300" />
+              Your next great night starts here
+            </p>
+            <h1 className="mt-7 max-w-2xl text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Find your next{' '}
+              <span className="text-amber-300">favorite</span> live experience.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-indigo-100 sm:text-lg">
+              Discover events worth showing up for. Explore the lineup, compare
+              dates and prices, and book when you’re ready.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#events"
+                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-sm font-bold text-indigo-950 shadow-lg shadow-black/10 transition hover:bg-amber-200 focus:outline-none focus:ring-4 focus:ring-amber-100/60"
+              >
+                Explore events
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+              {isAuthenticated ? (
+                <Link
+                  to="/bookings"
+                  className="inline-flex items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/30"
+                >
+                  View my bookings
+                </Link>
+              ) : (
+                <Link
+                  to="/register"
+                  className="inline-flex items-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/30"
+                >
+                  Create a free account
+                </Link>
+              )}
+            </div>
+            <p className="mt-4 text-sm text-indigo-200">
+              Free to browse. An account is only needed when you book.
+            </p>
+            <div className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6">
+              <div>
+                <p className="text-sm font-semibold text-white">Discover</p>
+                <p className="mt-1 text-xs leading-5 text-indigo-200">
+                  Find a new favorite
+                </p>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white">Choose</p>
+                <p className="mt-1 text-xs leading-5 text-indigo-200">
+                  Compare dates and prices
+                </p>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white">Go</p>
+                <p className="mt-1 text-xs leading-5 text-indigo-200">
+                  Keep tickets together
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-lg">
+            <div
+              className="absolute -inset-4 rotate-3 rounded-[2rem] bg-amber-300/20 blur-sm"
+              aria-hidden="true"
+            />
+            <div className="relative aspect-[4/4.5] overflow-hidden rounded-[1.75rem] border border-white/15 bg-indigo-900 shadow-2xl shadow-black/30">
+              <img
+                src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85"
+                alt="Audience enjoying a live music event"
+                className="h-full w-full object-cover"
+                fetchPriority="high"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-indigo-950/90 via-indigo-950/10 to-indigo-950/10" />
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-300">
+                  Make it a night
+                </p>
+                <p className="mt-2 max-w-xs text-2xl font-semibold leading-tight text-white sm:text-3xl">
+                  Real moments. Live energy.
+                </p>
+              </div>
+            </div>
+            <div className="absolute -left-3 top-8 max-w-[13rem] rounded-2xl border border-white/70 bg-white p-4 text-slate-950 shadow-xl sm:-left-8">
+              <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
+                Start exploring
+              </p>
+              <p className="mt-1 text-sm font-semibold leading-snug">
+                Browse the lineup without creating an account.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+              01
+            </span>
+            <div>
+              <p className="font-semibold text-slate-950">Find your kind of event</p>
+              <p className="mt-1 text-sm text-slate-600">Search by name, category, date, or price.</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-800">
+              02
+            </span>
+            <div>
+              <p className="font-semibold text-slate-950">Know before you go</p>
+              <p className="mt-1 text-sm text-slate-600">See event details, venue, and ticket availability.</p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-800">
+              03
+            </span>
+            <div>
+              <p className="font-semibold text-slate-950">Book when you’re ready</p>
+              <p className="mt-1 text-sm text-slate-600">Sign in only when it’s time to reserve your tickets.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="events"
+        className="scroll-mt-24 bg-[#f7f6f2] px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
+              Browse the lineup
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+              Events worth leaving home for.
+            </h2>
+            <p className="mt-3 text-base leading-7 text-slate-600">
+              Explore what’s coming up. No account needed to look around.
+            </p>
+          </div>
 
       {successMessage && (
         <div
@@ -346,9 +498,9 @@ export default function Events() {
 
       <form
         onSubmit={handleSearch}
-        className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+        className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
       >
-        <h2 className="text-lg font-semibold text-slate-950">Find an event</h2>
+        <h3 className="text-lg font-semibold text-slate-950">Refine your search</h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <label className="text-sm font-medium text-slate-700">
             Name
@@ -445,11 +597,11 @@ export default function Events() {
         </div>
       </form>
 
-      <div className="mt-10 flex items-end justify-between gap-4">
+      <div className="mt-12 flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-950">
+          <h3 className="text-2xl font-bold tracking-tight text-slate-950">
             Upcoming events
-          </h2>
+          </h3>
           {!isLoading && !error && (
             <p className="mt-1 text-sm text-slate-600">
               {events.length} {events.length === 1 ? 'event' : 'events'} found
@@ -467,9 +619,40 @@ export default function Events() {
       {isLoading ? (
         <p className="mt-6 text-slate-600" role="status">Loading events…</p>
       ) : !error && events.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-slate-600">
-          No upcoming events match your search.
+        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center sm:px-10">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            className="h-6 w-6"
+            aria-hidden="true"
+          >
+            <path d="M4 7.5h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z" />
+            <path d="M12 7.5v2m0 2v2m0 2v2" />
+          </svg>
+        </span>
+        <h4 className="mt-4 text-lg font-semibold text-slate-950">
+          {Object.values(filters).some(Boolean)
+            ? 'No events match those filters.'
+            : 'We’re lining up the next great events.'}
+        </h4>
+        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-600">
+          {Object.values(filters).some(Boolean)
+            ? 'Try adjusting your search, or clear the filters to see the full lineup.'
+            : 'There are no upcoming events on sale right now. Check back soon to see what’s next.'}
         </p>
+        {!Object.values(filters).some(Boolean) && (
+          <a
+            href="#about"
+            className="mt-5 inline-flex rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            About Event Booking
+          </a>
+        )}
+        </div>
       ) : (
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((eventItem) => {
@@ -478,7 +661,7 @@ export default function Events() {
             return (
               <article
                 key={eventItem.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
               >
                 <EventImageSlideshow eventItem={eventItem} />
                 <div className="flex flex-1 flex-col p-5">
@@ -517,18 +700,31 @@ export default function Events() {
                     </div>
                   </dl>
                   <div className="mt-auto pt-5">
-                    <button
-                      type="button"
-                      onClick={() => openBooking(eventItem)}
-                      disabled={
-                        eventItem.seats_available === 0 ||
-                        hasStarted ||
-                        isBooking
-                      }
-                      className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
-                    >
-                      Book
-                    </button>
+                    {eventItem.seats_available === 0 || hasStarted ? (
+                      <button
+                        type="button"
+                        disabled
+                        className="w-full cursor-not-allowed rounded-full bg-slate-200 px-4 py-3 text-sm font-semibold text-slate-500"
+                      >
+                        {eventItem.seats_available === 0 ? 'Sold out' : 'Event started'}
+                      </button>
+                    ) : isAuthenticated ? (
+                      <button
+                        type="button"
+                        onClick={() => openBooking(eventItem)}
+                        disabled={isBooking}
+                        className="w-full rounded-full bg-indigo-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-900 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                      >
+                        Book tickets
+                      </button>
+                    ) : (
+                      <Link
+                        to="/login"
+                        className="block w-full rounded-full bg-indigo-950 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-indigo-900 focus:outline-none focus:ring-4 focus:ring-indigo-200"
+                      >
+                        Sign in to book
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
@@ -609,6 +805,100 @@ export default function Events() {
           </section>
         </div>
       )}
-    </section>
+        </div>
+      </section>
+
+      <section
+        id="about"
+        className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
+              About Event Booking
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+              More time making memories. Less time finding the plan.
+            </h2>
+            <p className="mt-5 leading-7 text-slate-600">
+              Event Booking brings event details and ticket booking together in
+              one simple place. Browse freely, find something that feels right,
+              and create an account only when you’re ready to book.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6">
+              <span className="text-sm font-bold text-indigo-700">01 / DISCOVER</span>
+              <h3 className="mt-4 text-lg font-semibold text-slate-950">
+                A lineup made easy to explore
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Search events by name, category, price, or date and see the details at a glance.
+              </p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-[#f7f6f2] p-6 sm:translate-y-8">
+              <span className="text-sm font-bold text-rose-700">02 / EXPERIENCE</span>
+              <h3 className="mt-4 text-lg font-semibold text-slate-950">
+                Plans that turn into stories
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                From finding an event to keeping track of your tickets, the important details stay together.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {!isAuthenticated && (
+        <section className="bg-amber-300 px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-950/70">
+                Ready when you are
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-indigo-950 sm:text-3xl">
+                Your next great plan is out there.
+              </h2>
+              <p className="mt-2 text-sm text-indigo-950/75">
+                Create a free account when you’re ready to reserve tickets.
+              </p>
+            </div>
+            <Link
+              to="/register"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-indigo-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-indigo-900 focus:outline-none focus:ring-4 focus:ring-white/70"
+            >
+              Create an account
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <footer className="bg-indigo-950 px-4 py-8 text-indigo-100 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold text-white">Event Booking</p>
+            <p className="mt-1 text-sm text-indigo-200">
+              Find your next favorite live experience.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-5 text-sm">
+            <a href="#events" className="transition hover:text-amber-300">
+              Events
+            </a>
+            <a href="#about" className="transition hover:text-amber-300">
+              About
+            </a>
+            {!isAuthenticated && (
+              <Link to="/login" className="transition hover:text-amber-300">
+                Sign in
+              </Link>
+            )}
+          </div>
+          <p className="text-xs text-indigo-300">
+            © {new Date().getFullYear()} Event Booking
+          </p>
+        </div>
+      </footer>
+    </div>
   )
 }

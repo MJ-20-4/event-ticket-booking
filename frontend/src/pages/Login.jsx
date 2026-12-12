@@ -144,6 +144,14 @@ export default function Login({ onAuthenticated, adminOnly = false }) {
                 Create one
               </Link>
             </p>
+            <p className="mt-3 text-center text-sm">
+              <Link
+                to="/"
+                className="font-semibold text-indigo-700 hover:text-indigo-900"
+              >
+                Browse events without an account
+              </Link>
+            </p>
             <p className="mt-3 text-center text-sm text-slate-600">
               Administrator?{' '}
               <Link

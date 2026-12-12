@@ -134,6 +134,14 @@ export default function Register({ onAuthenticated }) {
             Sign in
           </Link>
         </p>
+        <p className="mt-3 text-center text-sm">
+          <Link
+            to="/"
+            className="font-semibold text-indigo-700 hover:text-indigo-900"
+          >
+            Browse events without an account
+          </Link>
+        </p>
       </section>
     </main>
   )
