@@ -226,7 +226,7 @@ function EventFields({
                   onPreviewImages(imageUrls, activeIndex, form.name || 'Event')
                 }}
                 aria-label={`View image URL ${index + 1} full screen`}
-                className="mb-0.5 flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 p-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+                className="mb-0.5 flex shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 p-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
               >
                 <img
                   src={imageUrl}

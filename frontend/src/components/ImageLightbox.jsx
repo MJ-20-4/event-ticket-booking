@@ -73,7 +73,7 @@ export default function ImageLightbox({
           onClick={onClose}
           autoFocus
           aria-label="Close image viewer"
-          className="absolute right-0 top-0 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20 focus:outline-none focus:ring-4 focus:ring-white/60"
+          className="absolute right-0 top-0 z-20 cursor-pointer rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20 focus:outline-none focus:ring-4 focus:ring-white/60"
         >
           Close
         </button>

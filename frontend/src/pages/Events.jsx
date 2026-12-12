@@ -59,7 +59,7 @@ function EventImageSlideshow({ eventItem }) {
           type="button"
           onClick={() => setIsLightboxOpen(true)}
           aria-label={`View ${eventItem.name} image full screen`}
-          className="absolute inset-0 h-full w-full cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-indigo-500"
+          className="absolute inset-0 h-full w-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-indigo-500"
         >
           <img
             src={activeImage}
