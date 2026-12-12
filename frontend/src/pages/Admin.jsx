@@ -9,6 +9,7 @@ const emptyEventForm = {
   starts_at: '',
   ticket_price: '',
   seats_available: '0',
+  image_url: '',
 }
 
 const inputClass =
@@ -40,6 +41,7 @@ function toEventForm(event) {
     starts_at: toLocalDateTime(event.starts_at),
     ticket_price: String(event.ticket_price),
     seats_available: String(event.seats_available),
+    image_url: event.image_url ?? '',
   }
 }
 
@@ -52,6 +54,7 @@ function toEventPayload(form) {
     starts_at: new Date(form.starts_at).toISOString(),
     ticket_price: Number(form.ticket_price),
     seats_available: Number(form.seats_available),
+    image_url: form.image_url.trim() || null,
   }
 }
 
@@ -149,6 +152,18 @@ function EventFields({ form, onChange, idPrefix }) {
           required
           value={form.seats_available}
           onChange={onChange}
+          className={inputClass}
+        />
+      </label>
+      <label className="text-sm font-medium text-slate-700 sm:col-span-2">
+        Image URL
+        <input
+          id={`${idPrefix}-image-url`}
+          name="image_url"
+          type="url"
+          value={form.image_url}
+          onChange={onChange}
+          placeholder="https://example.com/event-image.jpg"
           className={inputClass}
         />
       </label>

@@ -350,55 +350,83 @@ export default function Events() {
             return (
               <article
                 key={eventItem.id}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-semibold leading-snug text-slate-950">
-                    {eventItem.name}
-                  </h3>
-                  <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
-                    {eventItem.category}
-                  </span>
-                </div>
-                <dl className="mt-5 space-y-3 text-sm">
-                  <div>
-                    <dt className="font-medium text-slate-500">Venue</dt>
-                    <dd className="mt-0.5 text-slate-800">{eventItem.venue}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-medium text-slate-500">Date &amp; time</dt>
-                    <dd className="mt-0.5 text-slate-800">
-                      {formatDateTime(eventItem.starts_at)}
-                    </dd>
-                  </div>
-                  <div className="flex items-end justify-between gap-3">
-                    <div>
-                      <dt className="font-medium text-slate-500">Price</dt>
-                      <dd className="mt-0.5 font-semibold text-slate-950">
-                        {formatPrice(eventItem.ticket_price)}
-                      </dd>
-                    </div>
-                    <div className="text-right">
-                      <dt className="font-medium text-slate-500">Seats available</dt>
-                      <dd className="mt-0.5 text-slate-800">
-                        {eventItem.seats_available}
-                      </dd>
-                    </div>
-                  </div>
-                </dl>
-                <div className="mt-auto pt-5">
-                  <button
-                    type="button"
-                    onClick={() => openBooking(eventItem)}
-                    disabled={
-                      eventItem.seats_available === 0 ||
-                      hasStarted ||
-                      isBooking
-                    }
-                    className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                {eventItem.image_url ? (
+                  <img
+                    src={eventItem.image_url}
+                    alt={eventItem.name}
+                    loading="lazy"
+                    className="h-48 w-full rounded-t-2xl object-cover"
+                  />
+                ) : (
+                  <div
+                    className="flex h-48 w-full items-center justify-center rounded-t-2xl bg-gradient-to-br from-indigo-100 via-violet-100 to-fuchsia-100 text-indigo-400"
+                    aria-hidden="true"
                   >
-                    Book
-                  </button>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      className="h-12 w-12"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <circle cx="8.5" cy="9" r="1.5" />
+                      <path d="m21 15-5-5L5 20" />
+                    </svg>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-lg font-semibold leading-snug text-slate-950">
+                      {eventItem.name}
+                    </h3>
+                    <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+                      {eventItem.category}
+                    </span>
+                  </div>
+                  <dl className="mt-5 space-y-3 text-sm">
+                    <div>
+                      <dt className="font-medium text-slate-500">Venue</dt>
+                      <dd className="mt-0.5 text-slate-800">{eventItem.venue}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-medium text-slate-500">Date &amp; time</dt>
+                      <dd className="mt-0.5 text-slate-800">
+                        {formatDateTime(eventItem.starts_at)}
+                      </dd>
+                    </div>
+                    <div className="flex items-end justify-between gap-3">
+                      <div>
+                        <dt className="font-medium text-slate-500">Price</dt>
+                        <dd className="mt-0.5 font-semibold text-slate-950">
+                          {formatPrice(eventItem.ticket_price)}
+                        </dd>
+                      </div>
+                      <div className="text-right">
+                        <dt className="font-medium text-slate-500">Seats available</dt>
+                        <dd className="mt-0.5 text-slate-800">
+                          {eventItem.seats_available}
+                        </dd>
+                      </div>
+                    </div>
+                  </dl>
+                  <div className="mt-auto pt-5">
+                    <button
+                      type="button"
+                      onClick={() => openBooking(eventItem)}
+                      disabled={
+                        eventItem.seats_available === 0 ||
+                        hasStarted ||
+                        isBooking
+                      }
+                      className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                    >
+                      Book
+                    </button>
+                  </div>
                 </div>
               </article>
             )
