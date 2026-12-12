@@ -319,6 +319,9 @@ export default function Events({ isAuthenticated }) {
   return (
     <div className="bg-surface">
       <section className="relative overflow-hidden border-b border-hero-border bg-gradient-to-br from-hero-start via-hero-middle to-hero-end text-hero">
+         <div className="hidden dark:block absolute top-10 left-10 w-72 h-72 bg-accent-primary rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-glow pointer-events-none"></div>
+         <div className="hidden dark:block absolute top-40 right-20 w-96 h-96 bg-accent-secondary rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-glow pointer-events-none" style={{ animationDelay: '2s' }}></div>
+        <div className="hidden dark:block absolute bottom-10 left-1/3 w-80 h-80 bg-accent-primary rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-glow pointer-events-none" style={{ animationDelay: '4s' }}></div>
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-24">
           <div className="relative z-10">
             <p className="inline-flex items-center gap-2 rounded-full border border-hero-border bg-hero-soft px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-hero-muted">
@@ -397,7 +400,8 @@ export default function Events({ isAuthenticated }) {
               className="absolute -inset-4 rotate-3 rounded-[2rem] bg-hero-accent/10 blur-sm"
               aria-hidden="true"
             />
-            <div className="relative aspect-[4/4.5] overflow-hidden rounded-[1.75rem] border border-hero-border bg-raised shadow-lg shadow-black/10">
+            
+            <div className="relative aspect-[4/4.5] overflow-hidden rounded-[1.75rem] border border-hero-border bg-raised shadow-lg shadow-black/10 animate-float">
               <img
                 src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85"
                 alt="Audience enjoying a live music event"
