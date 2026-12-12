@@ -18,6 +18,7 @@ class EventCreate(BaseModel):
     starts_at: datetime
     ticket_price: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
     seats_available: int = Field(ge=0)
+    image_url: str | None = None
 
     @field_validator("starts_at")
     @classmethod
@@ -38,6 +39,7 @@ class EventUpdate(BaseModel):
         decimal_places=2,
     )
     seats_available: int | None = Field(default=None, ge=0)
+    image_url: str | None = None
 
     @field_validator("starts_at")
     @classmethod
@@ -56,6 +58,7 @@ class EventOut(BaseModel):
     starts_at: datetime
     ticket_price: Decimal
     seats_available: int
+    image_url: str | None = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
