@@ -17,7 +17,7 @@ def _event_payload(**overrides):
 
 
 def test_admin_can_create_event(client, admin_auth_headers):
-    payload = _event_payload()
+    payload = _event_payload(image_url="https://example.com/summer-concert.jpg")
 
     response = client.post(
         "/api/events",
@@ -31,6 +31,7 @@ def test_admin_can_create_event(client, admin_auth_headers):
     assert event["name"] == payload["name"]
     assert event["venue"] == payload["venue"]
     assert event["category"] == payload["category"]
+    assert event["image_url"] == payload["image_url"]
     returned_starts_at = datetime.fromisoformat(
         event["starts_at"].replace("Z", "+00:00")
     )
@@ -38,6 +39,26 @@ def test_admin_can_create_event(client, admin_auth_headers):
     assert event["ticket_price"] == payload["ticket_price"]
     assert event["seats_available"] == payload["seats_available"]
     assert "id" in event
+
+
+def test_admin_can_update_event_image_url(client, admin_auth_headers):
+    headers = admin_auth_headers
+    create_response = client.post(
+        "/api/events",
+        json=_event_payload(image_url="https://example.com/old-image.jpg"),
+        headers=headers,
+    )
+    assert create_response.status_code == 201
+
+    updated_image_url = "https://example.com/new-image.jpg"
+    response = client.put(
+        f"/api/events/{create_response.json()['id']}",
+        json={"image_url": updated_image_url},
+        headers=headers,
+    )
+
+    assert response.status_code == 200
+    assert response.json()["image_url"] == updated_image_url
 
 
 def test_non_admin_cannot_create_event(client, auth_headers):
