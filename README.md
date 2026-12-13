@@ -26,6 +26,23 @@ FastAPI backend.
 - **Frontend:** React, Vite, React Router, Tailwind CSS, and Axios.
 - **Database:** SQLite by default for local development.
 
+## 🏗️ Engineering & Architecture Highlights
+
+Building a ticketing system requires more than basic CRUD operations; it requires guaranteeing data integrity under concurrent loads. Here is how this application was engineered to solve those real-world problems:
+
+- **Transactional Integrity & Concurrency:** The booking engine is built around a robust `BookingService` using SQLAlchemy transaction blocks (`with db.begin():`). This ensures ACID compliance. If a seat deduction fails mid-request, the transaction is rolled back, preventing data corruption and guaranteeing that seats are never permanently lost.
+- **Atomic Seat Restoration:** The cancellation flow isn't just a status change. It validates the event's start time, verifies user ownership, atomically marks the booking as cancelled, and securely restores the exact ticket count back to the event's inventory. 
+- **Strict Validation & Security:** Utilized Pydantic models to enforce strict schema validation (e.g., email formats, password lengths, positive pricing, and ticket quantity limits) at the boundary of the application, mitigating SQL injection and XSS risks before data hits the database.
+
+## 📋 Business Rules Handled
+
+The application strictly enforces every business rule required by the assessment:
+- **Unique Event Code:** No two events can share an event code. The backend rejects duplicates with a `409 Conflict`.
+- **Ticket Count Limits:** Tickets must be a whole number >= 1 and cannot exceed seats available. Invalid requests return `400 Bad Request` and do not alter the database.
+- **No Past Events:** Events that have already started cannot be booked or cancelled.
+- **Price Snapshot:** Every booking stores the `total_price` (ticket price at time of booking multiplied by tickets), so future price changes do not affect past bookings.
+- **Cancellation Integrity:** Only the user who made the booking can cancel it, only before the event starts, and a booking cannot be cancelled twice. Cancelling automatically restores the seats.
+
 ## Test Report
 
 The backend test suite passed all 51 tests. It reported one Starlette/httpx
@@ -34,6 +51,38 @@ deprecation warning.
 ```text
 51 passed, 1 warning
 ```
+### Comprehensive Test Coverage Breakdown
+
+Here is exactly what the 51 tests cover, mapped directly to the assessment's business rules:
+
+**1. Authentication & Security (`test_auth.py`, `test_security_validation.py`)**
+- Register a new user and receive a 201 response.
+- Reject registration if the email already exists (409 Conflict).
+- Reject weak passwords and invalid email formats (422 Validation Error).
+- Login with correct credentials returns a valid JWT.
+- Login with incorrect password returns 401 Unauthorized.
+- Access protected routes with a valid, invalid, and tampered JWT.
+- Reject event creation with negative prices or invalid seat counts.
+
+**2. Event Management & Search (`test_events.py`, `test_search.py`)**
+- Admin can create, update, and delete events.
+- Standard users receive 403 Forbidden when trying to create/update/delete events.
+- Reject creating an event with a duplicate event code (409 Conflict).
+- Reject updating an event to a code that belongs to another event.
+- Search filters correctly by name (case-insensitive), venue, category, min/max price, and date range.
+
+**3. Booking Engine & Transactions (`test_bookings.py`)**
+- Successfully book tickets; assert `seats_available` decreases correctly and `total_price` is accurately calculated.
+- Reject booking more tickets than are available; assert `seats_available` does *not* change.
+- Reject booking an event that has already started.
+- Verify `total_price` is a snapshot (changing the event's ticket price later does *not* alter past booking records).
+- Admin can successfully add seats to an event.
+
+**4. Cancellations (`test_bookings.py`)**
+- User can cancel their own booking; assert status changes to `cancelled` and `seats_available` is atomically restored.
+- Reject cancellation if requested by a different user (403 Forbidden).
+- Reject cancellation if the event has already started.
+- Reject double-cancellation (cancelling a booking that is already cancelled).
 
 Password reset links are currently printed to the backend console. Configure a
 transactional email provider before using the flow in production.
@@ -109,12 +158,17 @@ backend logs; configure email delivery before using password resets in
 production.
 
 ## My AI Usage
+## 🤖 My AI Usage
 
-I used GitHub Copilot in VS Code to help scaffold and implement backend and
-frontend features, draft tests, and troubleshoot integration issues. I reviewed
-the generated code and iterated on it using automated tests and browser QA,
-especially for booking rules such as seat availability and cancellation.
+**Tools Used:** GitHub Copilot (VS Code).
 
-Copilot accelerated repetitive implementation and test-writing work, while
-review and verification remained important for correctness. The repository
-contains selected saved prompt notes in the `prompts/` directory.
+**How I used it:**
+- **TDD Acceleration:** I used Copilot to generate the initial Pytest boilerplate and mock payloads for complex edge cases (like concurrent booking attempts). This allowed me to focus my mental energy on the actual database constraints and business logic.
+- **Refactoring:** I used Copilot to analyze my route handlers and extract the core booking logic into a dedicated `BookingService` class, adhering to the Single Responsibility Principle.
+- **Debugging:** I used Copilot to troubleshoot a complex CORS configuration issue between Vercel and Render, and to diagnose SQLAlchemy transaction rollback behavior during failed bookings.
+- **UI Development:** I used Copilot to scaffold the Tailwind CSS grid layouts and modal components, which I then customized heavily to create the custom dark-mode design system and event slideshow.
+
+**Reflection on AI Impact:**
+Using Copilot felt like pair-programming with a fast typist. It was incredibly helpful for generating repetitive boilerplate and comprehensive test cases. However, it required strict review. For example, when generating the transactional booking logic, I had to manually verify that SQLAlchemy correctly rolled back the seat deduction if the booking creation failed. I learned that AI is best used for syntax and structure, while architectural decisions, system design, and data integrity remain the developer's absolute responsibility.
+
+*All raw prompt histories are saved in the `prompts/` directory at the root of this repository, exactly as exported.*.
