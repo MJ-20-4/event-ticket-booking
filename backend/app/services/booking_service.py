@@ -29,7 +29,7 @@ class BookingService:
         self.db.commit()
         with self.db.begin():
             event = self.db.scalar(
-                select(Event).where(Event.id == event_id).with_for_update()
+                select(Event).where(Event.id == event_id).with_for_update(of=Event)
             )
             if event is None:
                 raise HTTPException(
@@ -69,7 +69,7 @@ class BookingService:
         self.db.commit()
         with self.db.begin():
             event = self.db.scalar(
-                select(Event).where(Event.id == event_id).with_for_update()
+                select(Event).where(Event.id == event_id).with_for_update(of=Event)
             )
             if event is None:
                 raise HTTPException(
@@ -94,7 +94,7 @@ class BookingService:
             booking = self.db.scalar(
                 select(Booking)
                 .where(Booking.id == booking_id)
-                .with_for_update()
+                .with_for_update(of=Booking)
             )
             if booking is None:
                 raise HTTPException(
