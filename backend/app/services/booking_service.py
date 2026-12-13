@@ -113,7 +113,7 @@ class BookingService:
                 )
 
             event = self.db.scalar(
-                select(Event).where(Event.id == booking.event_id).with_for_update()
+                select(Event).where(Event.id == booking.event_id).with_for_update(of=Event)
             )
             if event is None:
                 raise HTTPException(
